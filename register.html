@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ACI Institute</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <main class="container" style="padding:3rem 0;">
+        <div style="max-width:680px;margin:0 auto;">
+            <header style="text-align:center;margin-bottom:1.5rem;">
+                <h1 data-en="Welcome to ACI" data-ar="مرحبًا بك في ACI">Welcome to ACI</h1>
+                <p class="modal-subtitle" data-en="Create your account to access courses, events and resources." data-ar="أنشئ حسابك للوصول إلى الدورات والفعاليات والموارد.">Create your account to access courses, events and resources.</p>
+            </header>
+
+            <form class="register-form" style="background:white;padding:1.5rem;border-radius:8px;box-shadow:var(--shadow-md);">
+                <div class="form-group">
+                    <input type="text" id="r-name" name="name" required>
+                    <label for="r-name" class="form-label" data-en="Full name" data-ar="الاسم الكامل">Full name</label>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="r-email" name="email" required>
+                    <label for="r-email" class="form-label" data-en="Email address" data-ar="البريد الإلكتروني">Email address</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="r-password" name="password" required>
+                    <label for="r-password" class="form-label" data-en="Password" data-ar="كلمة المرور">Password</label>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="r-password2" name="password2" required>
+                    <label for="r-password2" class="form-label" data-en="Confirm password" data-ar="تأكيد كلمة المرور">Confirm password</label>
+                </div>
+                <p class="register-helpers" data-en="By creating an account you agree to our terms. A confirmation email may be sent to verify your address." data-ar="بإنشاء حساب، فإنك توافق على الشروط. قد يتم إرسال بريد إلكتروني لتأكيد العنوان.">By creating an account you agree to our terms. A confirmation email may be sent to verify your address.</p>
+
+                <button type="submit" class="btn btn-primary" data-en="Create Account" data-ar="إنشاء حساب">Create Account</button>
+
+                <p style="margin-top:0.75rem;text-align:center;color:var(--gray-600);">
+                    <span data-en="Already have an account?" data-ar="هل لديك حساب بالفعل؟">Already have an account?</span>
+                    <a href="index.html" data-en="Sign in" data-ar="تسجيل الدخول" style="margin-left:6px;color:var(--primary-color);font-weight:600;text-decoration:none;">Sign in</a>
+                </p>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
