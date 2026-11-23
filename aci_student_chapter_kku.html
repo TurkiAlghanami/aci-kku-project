@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ACI Student Chapter KKU | الفرع الطلابي للمعهد الأمريكي للخرسانة بجامعة الملك خالد</title>
+  <meta name="description" content="الموقع الرسمي لأول فرع طلابي للمعهد الأمريكي للخرسانة (ACI) في المملكة العربية السعودية – جامعة الملك خالد بأبها." />
+
+  <!-- Google Fonts: Cairo & Tajawal (Arabic) + Montserrat (English Acronyms) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Montserrat:wght@300;400;600;700;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kkuGreen: '#005432',
+            kkuGreenDark: '#003d24',
+            structuralBlack: '#000000',
+            concreteGrey: '#808080',
+            concreteLight: '#F4F5F6',
+            concreteMid: '#EAECEF',
+            aciBlue: '#117ACA',
+            aciRed: '#EB1923',
+            aciOrange: '#F37014',
+            aciVibrantGreen: '#4CBC36',
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+            montserrat: ['Montserrat', 'sans-serif'],
+          },
+          boxShadow: {
+            architectural: '8px 8px 0px 0px #000000, 15px 20px 35px -5px rgba(0, 0, 0, 0.15)',
+            architecturalGreen: '8px 8px 0px 0px #005432, 15px 20px 35px -5px rgba(0, 84, 50, 0.2)',
+            cardSoft: '0 15px 40px -10px rgba(0, 0, 0, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Architectural Surfaces */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #F4F5F6;
+      color: #000000;
+      overflow-x: hidden;
+    }
+
+    .font-en {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    /* Subtle Diagonal Concrete Architectural Shading */
+    .concrete-diagonal-bg {
+      background-color: #F4F5F6;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0, 84, 50, 0.03) 0px,
+        rgba(0, 84, 50, 0.03) 1px,
+        transparent 1px,
+        transparent 14px
+      );
+    }
+
+    /* Smooth SPA Page Transition */
+    .page-section {
+      display: none;
+      animation: pageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================
+       3D CSS ENHANCEMENTS (Depth, Tilt, Buttons)
+       ========================================== */
+       
+    /* 1. Hero Logo 3D Rotation */
+    .hero-logo-container {
+      perspective: 1200px; /* Strong perspective depth */
+    }
+    .hero-logo-3d {
+      transform-style: preserve-3d;
+      animation: heroLogoRotate 12s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate;
+      border-width: 3px !important;
+    }
+    @keyframes heroLogoRotate {
+      0% { transform: rotateY(-18deg) rotateX(12deg) translateZ(20px); box-shadow: 20px 30px 40px -10px rgba(0, 84, 50, 0.2) !important; }
+      50% { transform: rotateY(18deg) rotateX(-8deg) translateZ(40px); box-shadow: -20px 40px 50px -10px rgba(0, 84, 50, 0.3) !important; }
+      100% { transform: rotateY(-18deg) rotateX(12deg) translateZ(20px); box-shadow: 20px 30px 40px -10px rgba(0, 84, 50, 0.2) !important; }
+    }
+    .hero-logo-3d:hover {
+      animation-play-state: paused;
+      transform: rotateY(0deg) rotateX(0deg) translateZ(50px) scale(1.03);
+      box-shadow: 0 35px 50px -10px rgba(0, 84, 50, 0.35) !important;
+    }
+    /* SVG elements popping out of the card */
+    .hero-logo-3d svg { overflow: visible; }
+    .hero-logo-3d svg > g { transform: translateZ(25px); filter: drop-shadow(4px 4px 6px rgba(0,0,0,0.15)); }
+
+    /* 2. Cards 3D Depth & Tilt on Hover */
+    .arch-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .arch-card:hover {
+      transform: perspective(1000px) rotateX(4deg) rotateY(-4deg) translateZ(12px) translateY(-6px) scale(1.01);
+      box-shadow: -15px 25px 35px -10px rgba(0, 0, 0, 0.2), 0 0 15px rgba(0,84,50,0.08) !important;
+      border-color: #005432;
+      z-index: 10;
+    }
+
+    /* 3. 3D Buttons with Deep Box-Shadow & Press Effect */
+    button, .nav-btn {
+      transform-style: preserve-3d;
+    }
+    /* Target generic action buttons */
+    button:not(.p-2):not(.nav-btn):not(.ach-tab-btn):not(.evt-tab-btn) {
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      transform: translateY(0);
+      margin-bottom: 6px; /* Space for the 3D bottom edge */
+    }
+    
+    /* Dynamic 3D bottom shadows based on background */
+    button.bg-kkuGreen:not(.p-2):not(.nav-btn) { box-shadow: 0 6px 0 0 #003d24, 0 12px 20px -4px rgba(0,84,50,0.4) !important; }
+    button.bg-structuralBlack:not(.p-2):not(.nav-btn) { box-shadow: 0 6px 0 0 #222222, 0 12px 20px -4px rgba(0,0,0,0.4) !important; }
+    button.bg-white:not(.p-2):not(.nav-btn) { box-shadow: 0 6px 0 0 #d1d5db, 0 12px 20px -4px rgba(0,0,0,0.15) !important; }
+    button.bg-aciBlue:not(.p-2):not(.nav-btn), button.text-aciBlue.border-aciBlue:not(.nav-btn) { 
+      box-shadow: 0 6px 0 0 #0a4d80, 0 12px 20px -4px rgba(17,122,202,0.4) !important; 
+      background-color: #117ACA !important; color: white !important; border-color: #0a4d80 !important;
+    }
+    button.bg-concreteLight:not(.p-2):not(.nav-btn) { box-shadow: 0 6px 0 0 #d1d5db, 0 12px 20px -4px rgba(0,0,0,0.15) !important; }
+
+    /* Tabs specific 3D */
+    .ach-tab-btn, .evt-tab-btn {
+      transition: all 0.15s ease !important;
+      transform: translateY(0);
+      margin-bottom: 4px;
+      box-shadow: 0 4px 0 0 #d1d5db, 0 8px 15px -4px rgba(0,0,0,0.1) !important;
+    }
+    .ach-tab-btn.bg-kkuGreen, .evt-tab-btn.bg-kkuGreen {
+      box-shadow: 0 4px 0 0 #003d24, 0 8px 15px -4px rgba(0,84,50,0.3) !important;
+    }
+
+    /* 4. The 3D Press Action (Active State shrinking shadow & translating down) */
+    button:not(.p-2):not(.nav-btn):active {
+      transform: translateY(6px) !important;
+      box-shadow: 0 0px 0 0 transparent, 0 2px 4px rgba(0,0,0,0.2) !important;
+    }
+    .ach-tab-btn:active, .evt-tab-btn:active {
+      transform: translateY(4px) !important;
+      box-shadow: 0 0px 0 0 transparent, 0 2px 4px rgba(0,0,0,0.15) !important;
+    }
+
+    /* Logo Interactive Highlight States */
+    .logo-part {
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .logo-part-dimmed {
+      opacity: 0.28;
+      filter: grayscale(70%);
+    }
+    .logo-part-highlighted {
+      filter: drop-shadow(0 0 8px rgba(0, 84, 50, 0.45));
+      transform: scale(1.02);
+      transform-origin: center;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAECEF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #005432;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #000000;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-kkuGreen selection:text-white">
+
+  <!-- Reusable SVG Definitions (Architectural Line-Art Skyline & Cranes Pattern) -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <!-- Light Mode Architectural Skyline & Tower Cranes Pattern -->
+      <pattern id="arch-skyline-light" width="320" height="90" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="88" x2="320" y2="88" stroke="#000000" stroke-width="1.2" opacity="0.22" />
+        <rect x="14" y="34" width="28" height="54" fill="none" stroke="#000000" stroke-width="1.1" opacity="0.22" />
+        <rect x="20" y="22" width="16" height="12" fill="none" stroke="#005432" stroke-width="1.1" opacity="0.3" />
+        <line x1="28" y1="10" x2="28" y2="22" stroke="#005432" stroke-width="1.1" opacity="0.3" />
+        <line x1="19" y1="44" x2="37" y2="44" stroke="#000000" stroke-width="0.8" opacity="0.18" />
+        <line x1="19" y1="54" x2="37" y2="54" stroke="#000000" stroke-width="0.8" opacity="0.18" />
+        <line x1="19" y1="64" x2="37" y2="64" stroke="#000000" stroke-width="0.8" opacity="0.18" />
+        <line x1="19" y1="74" x2="37" y2="74" stroke="#000000" stroke-width="0.8" opacity="0.18" />
+
+        <!-- Tower Crane 1 -->
+        <g stroke="#005432" stroke-width="1" fill="none" opacity="0.32">
+          <rect x="64" y="18" width="6" height="70" />
+          <line x1="64" y1="30" x2="70" y2="38" />
+          <line x1="70" y1="38" x2="64" y2="46" />
+          <line x1="64" y1="46" x2="70" y2="54" />
+          <line x1="70" y1="54" x2="64" y2="62" />
+          <line x1="64" y1="62" x2="70" y2="70" />
+          <line x1="46" y1="22" x2="116" y2="22" stroke-width="1.2" />
+          <line x1="46" y1="18" x2="116" y2="18" stroke-width="0.8" />
+          <polygon points="67,10 62,18 72,18" />
+          <line x1="67" y1="10" x2="108" y2="18" stroke-width="0.8" />
+          <line x1="67" y1="10" x2="48" y2="18" stroke-width="0.8" />
+          <line x1="104" y1="22" x2="104" y2="42" stroke="#000000" stroke-width="0.9" />
+          <rect x="99" y="42" width="10" height="6" stroke="#000000" />
+        </g>
+
+        <!-- High-Rise Twin Structural Frame -->
+        <g stroke="#000000" stroke-width="1" fill="none" opacity="0.22">
+          <rect x="132" y="26" width="34" height="62" />
+          <line x1="143" y1="26" x2="143" y2="88" />
+          <line x1="155" y1="26" x2="155" y2="88" />
+          <line x1="132" y1="38" x2="166" y2="38" />
+          <line x1="132" y1="50" x2="166" y2="50" />
+          <line x1="132" y1="62" x2="166" y2="62" />
+          <line x1="132" y1="74" x2="166" y2="74" />
+        </g>
+
+        <!-- Modern Sloped Concrete Complex -->
+        <g stroke="#005432" stroke-width="1.1" fill="none" opacity="0.28">
+          <polygon points="184,88 184,48 216,36 216,88" />
+          <line x1="184" y1="60" x2="216" y2="50" />
+          <line x1="184" y1="72" x2="216" y2="64" />
+          <line x1="200" y1="42" x2="200" y2="88" />
+        </g>
+
+        <!-- Tower Crane 2 & Low Structure -->
+        <g stroke="#000000" stroke-width="1" fill="none" opacity="0.22">
+          <rect x="234" y="54" width="38" height="34" />
+          <line x1="234" y1="66" x2="272" y2="66" />
+          <line x1="234" y1="77" x2="272" y2="77" />
+          <rect x="286" y="14" width="5" height="74" stroke="#005432" />
+          <line x1="264" y1="18" x2="314" y2="18" stroke="#005432" stroke-width="1.2" />
+          <line x1="288" y1="8" x2="266" y2="18" stroke="#005432" stroke-width="0.8" />
+          <line x1="288" y1="8" x2="310" y2="18" stroke="#005432" stroke-width="0.8" />
+          <line x1="270" y1="18" x2="270" y2="36" stroke="#000000" stroke-width="0.8" />
+        </g>
+      </pattern>
+
+      <!-- Dark/Footer Architectural Skyline & Tower Cranes Pattern -->
+      <pattern id="arch-skyline-dark" width="320" height="76" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="74" x2="320" y2="74" stroke="#4CBC36" stroke-width="1.2" opacity="0.45" />
+        <rect x="14" y="28" width="28" height="46" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
+        <rect x="20" y="18" width="16" height="10" fill="none" stroke="#4CBC36" stroke-width="1" opacity="0.45" />
+        <line x1="28" y1="8" x2="28" y2="18" stroke="#4CBC36" stroke-width="1" opacity="0.45" />
+        <g stroke="#4CBC36" stroke-width="1" fill="none" opacity="0.5">
+          <rect x="64" y="14" width="6" height="60" />
+          <line x1="46" y1="18" x2="114" y2="18" stroke-width="1.2" />
+          <polygon points="67,7 62,14 72,14" />
+          <line x1="67" y1="7" x2="108" y2="14" stroke-width="0.8" />
+          <line x1="104" y1="18" x2="104" y2="36" stroke="#FFFFFF" stroke-width="0.8" />
+        </g>
+        <g stroke="#FFFFFF" stroke-width="1" fill="none" opacity="0.28">
+          <rect x="132" y="20" width="34" height="54" />
+          <line x1="143" y1="20" x2="143" y2="74" />
+          <line x1="155" y1="20" x2="155" y2="74" />
+          <line x1="132" y1="34" x2="166" y2="34" />
+          <line x1="132" y1="48" x2="166" y2="48" />
+          <line x1="132" y1="61" x2="166" y2="61" />
+        </g>
+        <g stroke="#4CBC36" stroke-width="1.1" fill="none" opacity="0.45">
+          <polygon points="184,74 184,38 216,28 216,74" />
+          <line x1="184" y1="52" x2="216" y2="42" />
+          <line x1="200" y1="33" x2="200" y2="74" />
+        </g>
+        <g stroke="#FFFFFF" stroke-width="1" fill="none" opacity="0.28">
+          <rect x="234" y="44" width="38" height="30" />
+          <line x1="234" y1="58" x2="272" y2="58" />
+          <rect x="286" y="10" width="5" height="64" stroke="#4CBC36" />
+          <line x1="264" y1="14" x2="314" y2="14" stroke="#4CBC36" stroke-width="1.2" />
+        </g>
+      </pattern>
+    </defs>
+  </svg>
+
+  <!-- ==================== STICKY RTL TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-structuralBlack shadow-sm">
+    <!-- Top Institutional Status Bar -->
+    <div class="bg-kkuGreen text-white text-xs py-1.5 px-4 border-b border-black/20">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-aciVibrantGreen animate-pulse"></span>
+          <span class="font-semibold">أول فرع طلابي معتمد للمعهد الأمريكي للخرسانة (ACI) في المملكة العربية السعودية – جامعة الملك خالد</span>
+        </div>
+        <div class="hidden sm:flex items-center gap-4 font-en text-[11px] tracking-wider">
+          <span>KKU • COLLEGE OF ENGINEERING</span>
+          <span class="text-white/50">|</span>
+          <span class="bg-white/15 px-2 py-0.5 rounded font-semibold">FIRST STUDENT CHAPTER IN KSA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navigation Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo Trigger (Home) -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-right group focus:outline-none" aria-label="العودة للرئيسية">
+          <div class="w-16 h-14 flex-shrink-0 transition-transform duration-200 group-hover:scale-105">
+            <svg viewBox="0 0 280 215" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left: Sarawat Steel Truss Mountains (A) -->
+              <g stroke="#000000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                <polygon points="56,142 92,58 122,142" fill="#FFFFFF" />
+                <line x1="92" y1="58" x2="86" y2="142" stroke-width="2.4" />
+                <line x1="74" y1="100" x2="106" y2="100" stroke-width="2.4" />
+                <line x1="74" y1="100" x2="88" y2="142" stroke-width="2" />
+                <line x1="106" y1="100" x2="88" y2="142" stroke-width="2" />
+                <polygon points="14,142 54,42 94,142" fill="#FFFFFF" />
+                <line x1="54" y1="42" x2="54" y2="142" stroke-width="2.5" />
+                <line x1="34" y1="92" x2="74" y2="92" stroke-width="2.5" />
+                <line x1="34" y1="92" x2="54" y2="142" stroke-width="2.2" />
+                <line x1="74" y1="92" x2="54" y2="142" stroke-width="2.2" />
+                <line x1="24" y1="118" x2="84" y2="118" stroke-width="2.2" />
+              </g>
+              <!-- Center: Thick Green C-Arc & ACI Globe Emblem -->
+              <g>
+                <path d="M 186,58 A 52,52 0 1,0 186,126" fill="none" stroke="#005432" stroke-width="15" stroke-linecap="butt" />
+                <ellipse cx="152" cy="92" rx="40" ry="33" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+                <path d="M 122,78 C 134,63 166,63 179,77 C 165,69 136,69 122,78 Z" fill="#117ACA" />
+                <path d="M 125,109 C 138,119 164,119 177,108 C 163,114 139,114 125,109 Z" fill="#117ACA" />
+                <text x="148" y="101" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="27" fill="#000000" letter-spacing="-1.5">aci</text>
+                <path d="M 176,75 A 26,26 0 0,1 183,86" fill="none" stroke="#EB1923" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M 184,89 A 26,26 0 0,1 183,99" fill="none" stroke="#F37014" stroke-width="4.2" stroke-linecap="round" />
+                <path d="M 182,102 A 26,26 0 0,1 175,111" fill="none" stroke="#4CBC36" stroke-width="4.2" stroke-linecap="round" />
+                <text x="186" y="114" font-family="Montserrat, sans-serif" font-weight="700" font-size="7" fill="#000000">®</text>
+              </g>
+              <!-- Right: Reinforced Concrete Column with 4 Rebars & 2 Ties (I) -->
+              <g>
+                <line x1="224" y1="22" x2="224" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="232" y1="22" x2="232" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="240" y1="22" x2="240" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="248" y1="22" x2="248" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                <rect x="220" y="30" width="32" height="4.5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.2" />
+                <rect x="220" y="41" width="32" height="4.5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.2" />
+                <rect x="218" y="54" width="36" height="88" rx="2" fill="#808080" stroke="#000000" stroke-width="3.2" />
+                <line x1="225" y1="68" x2="231" y2="74" stroke="#000000" stroke-width="1.5" opacity="0.45" />
+                <line x1="241" y1="95" x2="247" y2="101" stroke="#000000" stroke-width="1.5" opacity="0.45" />
+                <line x1="226" y1="120" x2="232" y2="126" stroke="#000000" stroke-width="1.5" opacity="0.45" />
+              </g>
+              <line x1="12" y1="146" x2="262" y2="146" stroke="#000000" stroke-width="2.5" />
+              <text x="137" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="21" fill="#000000" letter-spacing="2.2">STUDENT CHAPTER</text>
+              <text x="137" y="202" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="#005432" letter-spacing="4">KKU</text>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block text-sm sm:text-base font-extrabold text-structuralBlack">الفرع الطلابي لـ <span class="font-en text-kkuGreen">ACI</span></span>
+            <span class="block text-xs text-concreteGrey font-semibold">جامعة الملك خالد • <span class="font-en">KKU - KSA</span></span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation Links (6 Pages) -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="القائمة الرئيسية">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all">
+            الرئيسية وعن المعهد
+          </button>
+          <button onclick="navigateTo('brand')" data-nav="brand" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all">
+            النادي والهوية البصرية
+          </button>
+          <button onclick="navigateTo('achievements')" data-nav="achievements" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all">
+            المنجزات والإحصائيات
+          </button>
+          <button onclick="navigateTo('newsletter')" data-nav="newsletter" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all">
+            النشرة الأسبوعية
+          </button>
+          <button onclick="navigateTo('events')" data-nav="events" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5">
+            <span>الفعاليات</span>
+            <span class="inline-block w-2 h-2 rounded-full bg-aciRed"></span>
+          </button>
+          <button onclick="navigateTo('partnerships')" data-nav="partnerships" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-bold transition-all">
+            الشراكات
+          </button>
+        </nav>
+
+        <!-- Quick Action Button & Mobile Hamburger -->
+        <div class="flex items-center gap-2">
+          <button onclick="navigateTo('events')" class="hidden sm:inline-flex items-center gap-2 bg-kkuGreen hover:bg-structuralBlack text-white text-xs font-bold px-4 py-2.5 rounded-lg border-2 border-structuralBlack transition-colors">
+            <span>سجّل بالفعاليات</span>
+            <svg class="w-4 h-4 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </button>
+
+          <!-- Mobile Menu Toggle -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-lg border-2 border-structuralBlack text-structuralBlack hover:bg-concreteLight focus:outline-none" aria-label="فتح القائمة">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t-2 border-structuralBlack px-4 pt-3 pb-5 space-y-1.5 shadow-xl">
+      <button onclick="navigateTo('home')" data-nav="home" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold block">1. الصفحة الرئيسية وعن المعهد</button>
+      <button onclick="navigateTo('brand')" data-nav="brand" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold block">2. تعريف النادي والهوية البصرية</button>
+      <button onclick="navigateTo('achievements')" data-nav="achievements" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold block">3. المنجزات والإحصائيات</button>
+      <button onclick="navigateTo('newsletter')" data-nav="newsletter" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold block">4. النشرة الأسبوعية للخرسانة</button>
+      <button onclick="navigateTo('events')" data-nav="events" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold flex items-center justify-between">
+        <span>5. إعلان الفعاليات</span>
+        <span class="bg-aciRed text-white text-[10px] px-2 py-0.5 rounded-full">مباشر</span>
+      </button>
+      <button onclick="navigateTo('partnerships')" data-nav="partnerships" class="nav-btn w-full text-right px-4 py-3 rounded-lg text-sm font-bold block">6. إعلان الشراكات</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SPA CONTENT CONTAINER ==================== -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: الصفحة الرئيسية وعن المعهد (HOME & ABOUT ACI)                 -->
+    <!-- ===================================================================== -->
+    <section id="page-home" class="page-section active">
+      <!-- Architectural Hero Section -->
+      <div class="relative bg-white border-b-2 border-structuralBlack overflow-hidden">
+        <div class="absolute inset-0 concrete-diagonal-bg opacity-80 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-14 lg:pb-20">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <!-- Hero Right Column -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex flex-wrap items-center gap-2 bg-concreteLight border-2 border-structuralBlack px-3.5 py-1.5 rounded-lg shadow-architectural">
+                <span class="bg-kkuGreen text-white text-xs font-bold px-2.5 py-0.5 rounded font-en">ACI KKU • KSA</span>
+                <span class="text-xs sm:text-sm font-extrabold text-structuralBlack">الريادة الطلابية في هندسة الخرسانة والإنشاءات</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-structuralBlack leading-tight">
+                أول فرع طلابي للمعهد الأمريكي للخرسانة (<span class="font-en text-kkuGreen">ACI</span>) في المملكة العربية السعودية – <span class="text-kkuGreen underline decoration-4 underline-offset-8">جامعة الملك خالد</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-gray-700 leading-relaxed font-tajawal max-w-2xl">
+                منصة هندسية طلابية رائدة تحت مظلة قسم الهندسة المدنية بكلية الهندسة في جامعة الملك خالد بأبها؛ نعمل على ردم الفجوة بين النظريات الأكاديمية والتطبيقات الميدانية المتقدمة في تكنولوجيا الخرسانة، الكودات الإنشائية العالمية، والاستدامة العمرانية.
+              </p>
+
+              <!-- Hero Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="navigateTo('achievements')" class="bg-kkuGreen hover:bg-structuralBlack text-white font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-structuralBlack shadow-architectural transition-all">
+                  استكشف منجزات الموسم
+                </button>
+                <button onclick="navigateTo('brand')" class="bg-white hover:bg-concreteLight text-structuralBlack font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl border-2 border-structuralBlack transition-all">
+                  دليل الهوية البصرية والشعار
+                </button>
+                <button onclick="navigateTo('newsletter')" class="bg-aciBlue/10 hover:bg-aciBlue hover:text-white text-aciBlue font-bold text-sm sm:text-base px-5 py-3.5 rounded-xl border-2 border-aciBlue transition-all">
+                  النشرة الأسبوعية #15
+                </button>
+              </div>
+
+              <!-- Quick Highlight Counters -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                <div class="bg-concreteLight border border-structuralBlack/20 rounded-xl p-3.5">
+                  <div class="font-en text-2xl font-extrabold text-kkuGreen">+1,800</div>
+                  <div class="text-xs font-bold text-gray-700 mt-0.5">مستفيد ومشارك</div>
+                </div>
+                <div class="bg-concreteLight border border-structuralBlack/20 rounded-xl p-3.5">
+                  <div class="font-en text-2xl font-extrabold text-aciBlue">+27</div>
+                  <div class="text-xs font-bold text-gray-700 mt-0.5">برنامجًا وفعالية</div>
+                </div>
+                <div class="bg-concreteLight border border-structuralBlack/20 rounded-xl p-3.5">
+                  <div class="font-en text-2xl font-extrabold text-aciOrange">+200</div>
+                  <div class="text-xs font-bold text-gray-700 mt-0.5">ساعة تطوعية</div>
+                </div>
+                <div class="bg-concreteLight border border-structuralBlack/20 rounded-xl p-3.5">
+                  <div class="font-en text-2xl font-extrabold text-aciVibrantGreen">+20</div>
+                  <div class="text-xs font-bold text-gray-700 mt-0.5">شراكة استراتيجية</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Left Column: Official SVG Logo Display Card -->
+            <div class="lg:col-span-5 hero-logo-container">
+              <div class="hero-logo-3d bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-8 shadow-architecturalGreen relative">
+                <div class="flex items-center justify-between text-[11px] font-en font-bold text-concreteGrey border-b border-gray-200 pb-3 mb-4">
+                  <span>FIG 01. OFFICIAL CHAPTER EMBLEM</span>
+                  <span class="text-kkuGreen">EST. KKU • ABHA</span>
+                </div>
+
+                <!-- Large Official Logo Reconstruction -->
+                <div class="w-full max-w-sm mx-auto my-2">
+                  <svg viewBox="0 0 340 265" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="8" y="8" width="324" height="249" rx="12" fill="#F4F5F6" stroke="#EAECEF" stroke-width="1.5" />
+
+                    <!-- LEFT ELEMENT: Sarawat Steel Truss Mountains (Letter A) -->
+                    <g stroke="#000000" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                      <polygon points="68,166 112,68 148,166" fill="#FFFFFF" />
+                      <line x1="112" y1="68" x2="106" y2="166" stroke-width="2.5" />
+                      <line x1="90" y1="117" x2="130" y2="117" stroke-width="2.5" />
+                      <line x1="90" y1="117" x2="107" y2="166" stroke-width="2.2" />
+                      <line x1="130" y1="117" x2="107" y2="166" stroke-width="2.2" />
+
+                      <polygon points="22,166 68,48 114,166" fill="#FFFFFF" />
+                      <line x1="68" y1="48" x2="68" y2="166" stroke-width="2.8" />
+                      <line x1="45" y1="107" x2="91" y2="107" stroke-width="2.8" />
+                      <line x1="45" y1="107" x2="68" y2="166" stroke-width="2.4" />
+                      <line x1="91" y1="107" x2="68" y2="166" stroke-width="2.4" />
+                      <line x1="33" y1="138" x2="103" y2="138" stroke-width="2.4" />
+                    </g>
+
+                    <!-- CENTER ELEMENT: Thick #005432 Green C-Arc & Official ACI Oval -->
+                    <g>
+                      <path d="M 226,68 A 60,60 0 1,0 226,146" fill="none" stroke="#005432" stroke-width="18" stroke-linecap="butt" />
+                      <ellipse cx="186" cy="107" rx="47" ry="39" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+                      <path d="M 150,91 C 165,73 202,73 218,90 C 201,80 167,80 150,91 Z" fill="#117ACA" />
+                      <path d="M 153,127 C 169,139 200,139 216,126 C 199,133 170,133 153,127 Z" fill="#117ACA" />
+                      <text x="181" y="118" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="33" fill="#000000" letter-spacing="-1.5">aci</text>
+                      <path d="M 215,87 A 31,31 0 0,1 223,100" fill="none" stroke="#EB1923" stroke-width="4.8" stroke-linecap="round" />
+                      <path d="M 224,104 A 31,31 0 0,1 223,116" fill="none" stroke="#F37014" stroke-width="4.8" stroke-linecap="round" />
+                      <path d="M 222,120 A 31,31 0 0,1 214,130" fill="none" stroke="#4CBC36" stroke-width="4.8" stroke-linecap="round" />
+                      <text x="226" y="133" font-family="Montserrat, sans-serif" font-weight="700" font-size="8" fill="#000000">®</text>
+                    </g>
+
+                    <!-- RIGHT ELEMENT: Reinforced Concrete Column with 4 Rebars & 2 Ties (Letter I) -->
+                    <g>
+                      <line x1="272" y1="26" x2="272" y2="64" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                      <line x1="281" y1="26" x2="281" y2="64" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                      <line x1="290" y1="26" x2="290" y2="64" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                      <line x1="299" y1="26" x2="299" y2="64" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                      <rect x="267" y="35" width="37" height="5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.4" />
+                      <rect x="267" y="48" width="37" height="5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.4" />
+                      <rect x="265" y="64" width="41" height="102" rx="2" fill="#808080" stroke="#000000" stroke-width="3.6" />
+                      <line x1="273" y1="80" x2="280" y2="87" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                      <line x1="291" y1="110" x2="298" y2="117" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                      <line x1="274" y1="140" x2="281" y2="147" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                    </g>
+
+                    <!-- Structural Datum Line -->
+                    <line x1="20" y1="172" x2="320" y2="172" stroke="#000000" stroke-width="2.8" />
+                    <!-- Bold Geometric Typography -->
+                    <text x="170" y="201" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="23" fill="#000000" letter-spacing="2.8">STUDENT CHAPTER</text>
+                    <text x="170" y="236" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="#005432" letter-spacing="5">KKU</text>
+                  </svg>
+                </div>
+
+                <div class="mt-3 pt-3 border-t border-gray-200 flex items-center justify-between text-xs">
+                  <span class="font-bold text-kkuGreen">أول فرع طلابي في المملكة العربية السعودية</span>
+                  <button onclick="navigateTo('brand')" class="text-aciBlue hover:underline font-bold">فلسفة الشعار ←</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Architectural Skyline & Tower Cranes Vector Divider Strip -->
+        <div class="w-full h-16 bg-white border-t border-structuralBlack/15">
+          <svg class="w-full h-full" preserveAspectRatio="none">
+            <rect width="100%" height="100%" fill="url(#arch-skyline-light)" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- About ACI International & ACI KKU Dual Cards -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <!-- Card 1: ACI International -->
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-7 sm:p-8 shadow-architectural arch-card">
+            <div class="flex items-center justify-between mb-5">
+              <span class="bg-aciBlue text-white font-en text-xs font-bold px-3 py-1 rounded-md">EST. 1904 • GLOBAL AUTHORITY</span>
+              <span class="font-en text-xs font-extrabold text-concreteGrey">ACI INTERNATIONAL</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-structuralBlack mb-4">
+              المعهد الأمريكي للخرسانة (<span class="font-en text-aciBlue">ACI</span>)
+            </h2>
+            <p class="text-gray-700 leading-relaxed font-tajawal mb-5">
+              تأسس المعهد الأمريكي للخرسانة (<span class="font-en font-semibold">American Concrete Institute</span>) عام <strong>1904م</strong> كمرجع علمي وتقني عالمي غير ربحي يُعنى بتطوير ونشر المعرفة والحلول الهندسية المتعلقة بتصميم وتنفيذ وصيانة المنشآت الخرسانية في أكثر من 120 دولة حول العالم.
+            </p>
+            <div class="bg-concreteLight rounded-xl p-4 border border-structuralBlack/15 space-y-2.5">
+              <div class="text-xs font-extrabold text-structuralBlack">أبرز الركائز والمعايير العالمية للمعهد:</div>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li class="flex items-start gap-2">
+                  <span class="text-aciBlue font-bold">▪</span>
+                  <span>تطوير الكودات الإنشائية القياسية المرجعية عالميًا مثل كود الخرسانة الإنشائية (<span class="font-en font-bold">ACI 318</span>) ومعايير التسليح بالألياف البوليمرية (<span class="font-en font-bold">ACI 440</span>).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aciBlue font-bold">▪</span>
+                  <span>منح الشهادات المهنية المعتمدة دوليًا للمهندسين والفنيين في فحوصات الخرسانة وضبط الجودة.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-aciBlue font-bold">▪</span>
+                  <span>نشر الأبحاث المحكمة وتنظيم المؤتمرات الدولية والمسابقات الطلابية في ابتكارات الخرسانة.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 2: ACI Student Chapter KKU -->
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-7 sm:p-8 shadow-architecturalGreen arch-card">
+            <div class="flex items-center justify-between mb-5">
+              <span class="bg-kkuGreen text-white text-xs font-bold px-3 py-1 rounded-md">أول فرع طلابي بالمملكة</span>
+              <span class="font-en text-xs font-extrabold text-concreteGrey">ACI KKU • ABHA</span>
+            </div>
+            <h2 class="text-2xl font-extrabold text-structuralBlack mb-4">
+              الفرع الطلابي بجامعة الملك خالد (<span class="font-en text-kkuGreen">ACI KKU</span>)
+            </h2>
+            <p class="text-gray-700 leading-relaxed font-tajawal mb-5">
+              كيان هندسي طلابي متخصص غير ربحي يعمل تحت إشراف <strong>قسم الهندسة المدنية بكلية الهندسة في جامعة الملك خالد</strong> (مدينة أبها – منطقة عسير)، ويفخر بكونه <strong>أول فرع طلابي معتمد من المعهد الأمريكي للخرسانة في المملكة العربية السعودية</strong>.
+            </p>
+            <div class="bg-concreteLight rounded-xl p-4 border border-kkuGreen/25 space-y-2.5">
+              <div class="text-xs font-extrabold text-kkuGreen">نطاق العمل والتمكين الطلابي:</div>
+              <ul class="text-sm text-gray-700 space-y-2">
+                <li class="flex items-start gap-2">
+                  <span class="text-kkuGreen font-bold">▪</span>
+                  <span>تأهيل طلاب وطالبات الهندسة المدنية (بشطري الطلاب والطالبات) بالمهارات التطبيقية والبرمجيات الهندسية الحديثة.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-kkuGreen font-bold">▪</span>
+                  <span>تنظيم الزيارات الميدانية للمصانع، المختبرات الهندسية، والمشاريع العمرانية الكبرى بمنطقة عسير.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-kkuGreen font-bold">▪</span>
+                  <span>دعم الأبحاث والابتكارات الطلابية في الخرسانة المستدامة وتقنيات التدعيم الإنشائي الذكي.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vision, Mission & 6 Strategic Objectives -->
+      <div class="bg-white border-y-2 border-structuralBlack py-14 concrete-diagonal-bg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block bg-kkuGreen/10 text-kkuGreen border border-kkuGreen/30 text-xs font-extrabold px-3 py-1 rounded-full mb-3">التوجه الاستراتيجي للفرع</span>
+            <h2 class="text-3xl font-extrabold text-structuralBlack">الرؤية والرسالة والأهداف الاستراتيجية</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <!-- Vision -->
+            <div class="bg-structuralBlack text-white rounded-2xl p-7 sm:p-8 border-2 border-structuralBlack relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-24 h-24 bg-kkuGreen/30 rounded-br-full"></div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-kkuGreen flex items-center justify-center text-white font-extrabold">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                </div>
+                <h3 class="text-2xl font-extrabold">الرؤية (<span class="font-en text-sm text-aciVibrantGreen">VISION</span>)</h3>
+              </div>
+              <p class="text-gray-200 text-base sm:text-lg leading-relaxed font-tajawal">
+                تحقيق الريادة في تمكين طلاب الهندسة المدنية علميًا ومهنيًا، وتعزيز دورهم في تطوير قطاع الخرسانة والهندسة المدنية بما يواكب متطلبات المستقبل.
+              </p>
+            </div>
+
+            <!-- Mission -->
+            <div class="bg-kkuGreen text-white rounded-2xl p-7 sm:p-8 border-2 border-structuralBlack relative overflow-hidden">
+              <div class="absolute top-0 left-0 w-24 h-24 bg-black/20 rounded-br-full"></div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-white text-kkuGreen flex items-center justify-center font-extrabold">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                </div>
+                <h3 class="text-2xl font-extrabold">الرسالة (<span class="font-en text-sm text-white/80">MISSION</span>)</h3>
+              </div>
+              <p class="text-white/95 text-base sm:text-lg leading-relaxed font-tajawal">
+                توفير بيئة طلابية محفزة تدمج المعرفة الأكاديمية بالتطبيق العملي من خلال برامج نوعية وشراكات فاعلة تسهم في تنمية مهارات الطلاب وتعزيز جاهزيتهم المهنية لخدمة المجتمع والقطاع الهندسي.
+              </p>
+            </div>
+          </div>
+
+          <!-- 6 Strategic Objectives -->
+          <div>
+            <h3 class="text-xl font-extrabold text-structuralBlack mb-6 flex items-center gap-2">
+              <span class="w-3 h-3 bg-kkuGreen inline-block rounded-sm"></span>
+              <span>الأهداف الاستراتيجية الستة للفرع الطلابي</span>
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-kkuGreen">01</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-kkuGreen"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">رفع الكفاءة العلمية والمهنية</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">تطوير المعارف التقنية لدى الطلاب والطالبات في مجال تكنولوجيا الخرسانة والكودات الهندسية المعتمدة.</p>
+              </div>
+
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-aciBlue">02</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-aciBlue"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">تعزيز الجانب التطبيقي</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">ربط المقررات الدراسية بالتجارب المعملية والزيارات الميدانية للمشاريع الإنشائية ومصانع الأسمنت.</p>
+              </div>
+
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-aciOrange">03</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-aciOrange"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">دعم المبادرات الطلابية المتخصصة</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">احتضان الأفكار الابتكارية والأبحاث الطلابية في الخرسانة المستدامة والتقنيات الذكية.</p>
+              </div>
+
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-aciRed">04</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-aciRed"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">المشاركة في المؤتمرات والهاكاثونات</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">تمكين الفرق الطلابية من المنافسة الفاعلة في الهاكاثونات الهندسية والمؤتمرات العلمية المتخصصة.</p>
+              </div>
+
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-aciVibrantGreen">05</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-aciVibrantGreen"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">بناء شراكات فاعلة</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">تأسيس علاقات تعاون مستدامة مع الجهات الحكومية، المصانع، والمؤسسات الهندسية والمجتمعية.</p>
+              </div>
+
+              <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="font-en font-extrabold text-xl text-structuralBlack">06</span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-structuralBlack"></span>
+                </div>
+                <h4 class="font-extrabold text-base text-structuralBlack mb-1.5">تمثيل جامعة الملك خالد في المحافل العلمية</h4>
+                <p class="text-sm text-gray-600 font-tajawal leading-relaxed">إبراز التميز الأكاديمي والطلابي لجامعة الملك خالد كأول فرع طلابي لـ ACI بالمملكة في المحافل المحلية والدولية.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Organizational Chart (خالي تماماً من أسماء الأفراد) -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <span class="inline-block bg-structuralBlack text-white text-xs font-bold px-3 py-1 rounded-full mb-3">الحوكمة والهيكل الإداري المحدّث</span>
+          <h2 class="text-3xl font-extrabold text-structuralBlack">الهيكل التنظيمي للقيادة واللجان التخصصية</h2>
+          <p class="text-sm sm:text-base text-gray-600 mt-2 font-tajawal">انقر على أي منصب قيادي أو لجنة تخصصية لاستعراض المهام والمسؤوليات الوظيفية المعتمدة في الهيكل التنظيمي للفرع.</p>
+        </div>
+
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-8 shadow-architectural">
+          <div class="flex flex-col items-center">
+            <!-- Tier 1: Faculty Advisor -->
+            <button onclick="selectOrgNode('advisor')" id="org-node-advisor" class="org-node-btn w-full max-w-xs bg-structuralBlack text-white border-2 border-structuralBlack rounded-xl p-4 text-center shadow-md hover:bg-kkuGreen transition-all">
+              <div class="text-[11px] font-en text-aciVibrantGreen font-bold">FACULTY ADVISOR</div>
+              <div class="text-base font-extrabold mt-0.5">المشرف العام على الفرع الطلابي</div>
+              <div class="text-xs text-gray-300 mt-1">قسم الهندسة المدنية – كلية الهندسة</div>
+            </button>
+
+            <div class="w-0.5 h-7 bg-structuralBlack"></div>
+
+            <!-- Tier 2: Chapter President -->
+            <button onclick="selectOrgNode('president')" id="org-node-president" class="org-node-btn w-full max-w-xs bg-kkuGreen text-white border-2 border-structuralBlack rounded-xl p-4 text-center shadow-md hover:opacity-95 transition-all">
+              <div class="text-[11px] font-en text-white/80 font-bold">CHAPTER PRESIDENT</div>
+              <div class="text-base font-extrabold mt-0.5">رئيس الفرع الطلابي</div>
+              <div class="text-xs text-white/90 mt-1">القيادة التنفيذية والتمثيل الرسمي</div>
+            </button>
+
+            <div class="w-0.5 h-6 bg-structuralBlack"></div>
+            <div class="w-full max-w-xl border-t-2 border-structuralBlack relative h-5">
+              <div class="absolute right-1/4 top-0 w-0.5 h-5 bg-structuralBlack"></div>
+              <div class="absolute left-1/4 top-0 w-0.5 h-5 bg-structuralBlack"></div>
+            </div>
+
+            <!-- Tier 3: Vice Presidents (Male & Female Campuses) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
+              <button onclick="selectOrgNode('vp-male')" id="org-node-vp-male" class="org-node-btn bg-concreteLight border-2 border-structuralBlack rounded-xl p-4 text-center hover:border-kkuGreen transition-all">
+                <div class="text-[11px] font-en text-aciBlue font-bold">VICE PRESIDENT • MALE CAMPUS</div>
+                <div class="text-base font-extrabold text-structuralBlack mt-0.5">نائب الرئيس لشطر الطلاب</div>
+                <div class="text-xs text-gray-600 mt-1">الإشراف التنفيذي على أنشطة شطر الطلاب</div>
+              </button>
+
+              <button onclick="selectOrgNode('vp-female')" id="org-node-vp-female" class="org-node-btn bg-concreteLight border-2 border-structuralBlack rounded-xl p-4 text-center hover:border-kkuGreen transition-all">
+                <div class="text-[11px] font-en text-kkuGreen font-bold">VICE PRESIDENT • FEMALE CAMPUS</div>
+                <div class="text-base font-extrabold text-structuralBlack mt-0.5">نائب الرئيس لشطر الطالبات</div>
+                <div class="text-xs text-gray-600 mt-1">الإشراف التنفيذي على أنشطة شطر الطالبات</div>
+              </button>
+            </div>
+
+            <div class="w-0.5 h-7 bg-structuralBlack"></div>
+            <div class="w-full border-t-2 border-structuralBlack mb-6"></div>
+
+            <!-- Tier 4: 6 Specialized Committees -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
+              <button onclick="selectOrgNode('comm-events')" id="org-node-comm-events" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-aciOrange text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">01</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة الفعاليات والأنشطة</div>
+                  <div class="text-xs text-gray-600 mt-1">التخطيط والتنفيذ اللوجستي للدورات والزيارات</div>
+                </div>
+              </button>
+
+              <button onclick="selectOrgNode('comm-innovation')" id="org-node-comm-innovation" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-aciVibrantGreen text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">02</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة الابتكار والمشاريع</div>
+                  <div class="text-xs text-gray-600 mt-1">المشاريع الهندسية، النماذج، والهاكاثونات</div>
+                </div>
+              </button>
+
+              <button onclick="selectOrgNode('comm-relations')" id="org-node-comm-relations" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-kkuGreen text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">03</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة العلاقات والشراكات</div>
+                  <div class="text-xs text-gray-600 mt-1">الشراكات الصناعية والمؤسسية والتنسيق الخارجي</div>
+                </div>
+              </button>
+
+              <button onclick="selectOrgNode('comm-research')" id="org-node-comm-research" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-aciBlue text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">04</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة الأبحاث والتقارير</div>
+                  <div class="text-xs text-gray-600 mt-1">النشرة الأسبوعية، كودات ACI، والتقارير الختامية</div>
+                </div>
+              </button>
+
+              <button onclick="selectOrgNode('comm-media')" id="org-node-comm-media" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-aciRed text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">05</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة الإعلام والمحتوى</div>
+                  <div class="text-xs text-gray-600 mt-1">الهوية البصرية، التصميم، والمنصات الرقمية</div>
+                </div>
+              </button>
+
+              <button onclick="selectOrgNode('comm-quality')" id="org-node-comm-quality" class="org-node-btn bg-white border-2 border-structuralBlack rounded-xl p-4 text-right hover:bg-concreteLight transition-all flex items-start gap-3">
+                <span class="w-8 h-8 rounded-lg bg-structuralBlack text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">06</span>
+                <div>
+                  <div class="font-extrabold text-sm text-structuralBlack">لجنة المتابعة والجودة</div>
+                  <div class="text-xs text-gray-600 mt-1">مؤشرات الأداء، الحوكمة، وتقييم المخرجات</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive Role & Committee Mandate Inspector Box -->
+          <div id="org-detail-panel" class="mt-8 bg-concreteLight border-2 border-kkuGreen rounded-xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-structuralBlack/15">
+              <div>
+                <span id="org-detail-badge" class="text-[11px] font-en font-extrabold uppercase bg-kkuGreen text-white px-2.5 py-0.5 rounded">GOVERNANCE & MANDATE</span>
+                <h3 id="org-detail-title" class="text-xl font-extrabold text-structuralBlack mt-1">رئيس الفرع الطلابي</h3>
+              </div>
+              <span class="text-xs font-bold text-concreteGrey">الهيكل التنظيمي المعتمد (مهام وأدوار مؤسسية)</span>
+            </div>
+            <p id="org-detail-desc" class="text-sm sm:text-base text-gray-700 font-tajawal leading-relaxed mb-4">
+              يتولى القيادة التنفيذية الشاملة للفرع الطلابي بجامعة الملك خالد، والإشراف على تنفيذ الخطة الاستراتيجية، وتنسيق التكامل بين شطري الطلاب والطالبات، وتمثيل الفرع أمام عمادة كلية الهندسة والمعهد الأمريكي للخرسانة (ACI International) والجهات الشريكة.
+            </p>
+            <div id="org-detail-tasks" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-bold text-structuralBlack">
+              <div class="bg-white p-3 rounded-lg border border-structuralBlack/15">✓ اعتماد الخطط التشغيلية والمبادرات الفصلية</div>
+              <div class="bg-white p-3 rounded-lg border border-structuralBlack/15">✓ قيادة الاجتماعات الدورية لمجلس إدارة الفرع</div>
+              <div class="bg-white p-3 rounded-lg border border-structuralBlack/15">✓ تعزيز التواصل المؤسسي مع مقر ACI الدولي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: صفحة تعريف النادي والهوية البصرية (CLUB & BRAND IDENTITY)      -->
+    <!-- ===================================================================== -->
+    <section id="page-brand" class="page-section">
+      <div class="bg-white border-b-2 border-structuralBlack concrete-diagonal-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block bg-kkuGreen text-white font-en text-xs font-bold px-3 py-1 rounded-md mb-3">BRAND GUIDELINES & IDENTITY</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-structuralBlack mb-4">تعريف النادي والهوية البصرية المعتمدة</h1>
+            <p class="text-base sm:text-lg text-gray-700 font-tajawal leading-relaxed">
+              تستلهم الهوية البصرية للفرع الطلابي للمعهد الأمريكي للخرسانة بجامعة الملك خالد مفرداتها من البيئة الجغرافية الشامخة لمنطقة عسير ومن العناصر الإنشائية الأساسية في الهندسة المدنية، لتعكس الصلابة، الدقة الهندسية، والانتماء المؤسسي.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="w-11 h-11 rounded-xl bg-kkuGreen text-white flex items-center justify-center font-en font-extrabold mb-4">01</div>
+            <h3 class="text-lg font-extrabold text-structuralBlack mb-2">الهوية الهندسية التخصصية</h3>
+            <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+              يُعد الفرع حلقة الوصل الأكاديمية والمهنية الأولى من نوعها في المملكة المتخصصة في علوم الخرسانة، حيث يتيح للطلاب الوصول إلى مكتبة معايير ACI والمجلات التقنية والمسابقات الدولية.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="w-11 h-11 rounded-xl bg-aciBlue text-white flex items-center justify-center font-en font-extrabold mb-4">02</div>
+            <h3 class="text-lg font-extrabold text-structuralBlack mb-2">التكامل بين شطري الطلاب والطالبات</h3>
+            <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+              يعمل الفرع بنموذج حوكمة موحد يضمن التكافؤ الكامل في الفرص القيادية، البرامج التدريبية، المشاريع البحثية، واللقاءات العلمية بين شطر الطلاب وشطر الطالبات بجامعة الملك خالد.
+            </p>
+          </div>
+
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="w-11 h-11 rounded-xl bg-aciOrange text-white flex items-center justify-center font-en font-extrabold mb-4">03</div>
+            <h3 class="text-lg font-extrabold text-structuralBlack mb-2">مزايا العضوية الطلابية</h3>
+            <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+              الحصول على عضوية طلابية معتمدة لدى المعهد الأمريكي للخرسانة، أولوية الالتحاق بالدورات التطبيقية والزيارات الميدانية، والمشاركة في فرق الابتكار الهندسي والهاكاثونات.
+            </p>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE LOGO ANATOMY EXPLORER (فلسفة الشعار) -->
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-10 shadow-architecturalGreen mb-14">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b-2 border-structuralBlack/10 pb-6 mb-8">
+            <div>
+              <span class="bg-structuralBlack text-white text-xs font-bold px-3 py-1 rounded-md">فلسفة وبناء الشعار الرسمي</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack mt-2">مستكشف تشريح الشعار التفاعلي (<span class="font-en text-kkuGreen">A • C • I</span>)</h2>
+            </div>
+            <button onclick="resetLogoHighlight()" class="bg-concreteLight hover:bg-structuralBlack hover:text-white text-structuralBlack text-xs font-bold px-4 py-2.5 rounded-lg border border-structuralBlack transition-colors">
+              عرض الشعار كاملاً
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-5">
+              <div class="bg-concreteLight border-2 border-structuralBlack rounded-2xl p-5 relative">
+                <div class="text-[11px] font-en font-bold text-concreteGrey mb-2 flex justify-between">
+                  <span>INTERACTIVE VECTOR LOGO</span>
+                  <span>CLICK A / C / I TO INSPECT</span>
+                </div>
+                <svg id="interactive-brand-logo" viewBox="0 0 340 250" class="w-full max-w-md mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                  <!-- PART A: Sarawat Mountains (Steel Truss) -->
+                  <g id="logo-part-A" onclick="highlightLogoPart('A')" class="logo-part">
+                    <rect x="16" y="40" width="136" height="130" rx="8" fill="transparent" />
+                    <g stroke="#000000" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                      <polygon points="68,162 112,64 148,162" fill="#FFFFFF" />
+                      <line x1="112" y1="64" x2="106" y2="162" stroke-width="2.5" />
+                      <line x1="90" y1="113" x2="130" y2="113" stroke-width="2.5" />
+                      <line x1="90" y1="113" x2="107" y2="162" stroke-width="2.2" />
+                      <line x1="130" y1="113" x2="107" y2="162" stroke-width="2.2" />
+
+                      <polygon points="22,162 68,44 114,162" fill="#FFFFFF" />
+                      <line x1="68" y1="44" x2="68" y2="162" stroke-width="2.8" />
+                      <line x1="45" y1="103" x2="91" y2="103" stroke-width="2.8" />
+                      <line x1="45" y1="103" x2="68" y2="162" stroke-width="2.4" />
+                      <line x1="91" y1="103" x2="68" y2="162" stroke-width="2.4" />
+                      <line x1="33" y1="134" x2="103" y2="134" stroke-width="2.4" />
+                    </g>
+                    <text x="68" y="34" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#000000">[ A ]</text>
+                  </g>
+
+                  <!-- PART C: Green C-Arc & Official ACI Oval -->
+                  <g id="logo-part-C" onclick="highlightLogoPart('C')" class="logo-part">
+                    <path d="M 226,64 A 60,60 0 1,0 226,142" fill="none" stroke="#005432" stroke-width="18" stroke-linecap="butt" />
+                    <ellipse cx="186" cy="103" rx="47" ry="39" fill="#FFFFFF" stroke="#000000" stroke-width="1.8" />
+                    <path d="M 150,87 C 165,69 202,69 218,86 C 201,76 167,76 150,87 Z" fill="#117ACA" />
+                    <path d="M 153,123 C 169,135 200,135 216,122 C 199,129 170,129 153,123 Z" fill="#117ACA" />
+                    <text x="181" y="114" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="33" fill="#000000" letter-spacing="-1.5">aci</text>
+                    <path d="M 215,83 A 31,31 0 0,1 223,96" fill="none" stroke="#EB1923" stroke-width="4.8" stroke-linecap="round" />
+                    <path d="M 224,100 A 31,31 0 0,1 223,112" fill="none" stroke="#F37014" stroke-width="4.8" stroke-linecap="round" />
+                    <path d="M 222,116 A 31,31 0 0,1 214,126" fill="none" stroke="#4CBC36" stroke-width="4.8" stroke-linecap="round" />
+                    <text x="226" y="129" font-family="Montserrat, sans-serif" font-weight="700" font-size="8" fill="#000000">®</text>
+                    <text x="186" y="34" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#005432">[ C ]</text>
+                  </g>
+
+                  <!-- PART I: Reinforced Concrete Column with Rebar & Stirrups -->
+                  <g id="logo-part-I" onclick="highlightLogoPart('I')" class="logo-part">
+                    <line x1="272" y1="26" x2="272" y2="60" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                    <line x1="281" y1="26" x2="281" y2="60" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                    <line x1="290" y1="26" x2="290" y2="60" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                    <line x1="299" y1="26" x2="299" y2="60" stroke="#000000" stroke-width="3.6" stroke-linecap="round" />
+                    <rect x="267" y="34" width="37" height="4.8" rx="1.5" fill="none" stroke="#000000" stroke-width="2.4" />
+                    <rect x="267" y="46" width="37" height="4.8" rx="1.5" fill="none" stroke="#000000" stroke-width="2.4" />
+                    <rect x="265" y="60" width="41" height="102" rx="2" fill="#808080" stroke="#000000" stroke-width="3.6" />
+                    <line x1="273" y1="76" x2="280" y2="83" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                    <line x1="291" y1="106" x2="298" y2="113" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                    <line x1="274" y1="136" x2="281" y2="143" stroke="#000000" stroke-width="1.8" opacity="0.45" />
+                    <text x="285" y="18" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="13" fill="#808080">[ I ]</text>
+                  </g>
+
+                  <!-- Base Line & Wordmark -->
+                  <line x1="20" y1="168" x2="320" y2="168" stroke="#000000" stroke-width="2.6" />
+                  <text x="170" y="196" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="22" fill="#000000" letter-spacing="2.6">STUDENT CHAPTER</text>
+                  <text x="170" y="230" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="28" fill="#005432" letter-spacing="5">KKU</text>
+                </svg>
+              </div>
+
+              <!-- Initial Hand-Drawn Concept Blueprint Sketch Illustration -->
+              <div class="bg-white border-2 border-dashed border-concreteGrey rounded-2xl p-4">
+                <div class="flex items-center justify-between text-xs font-bold text-concreteGrey mb-2">
+                  <span>الرسم التخطيطي الهندسي الأولي لفكرة الشعار (Concept Blueprint Sketch)</span>
+                  <span class="font-en">SKETCH • REV 01</span>
+                </div>
+                <svg viewBox="0 0 360 115" class="w-full h-24 bg-[#FAFAFA] rounded-lg border border-gray-200" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="15" y1="92" x2="345" y2="92" stroke="#117ACA" stroke-width="0.8" stroke-dasharray="4 3" />
+                  <line x1="15" y1="24" x2="345" y2="24" stroke="#117ACA" stroke-width="0.8" stroke-dasharray="4 3" />
+                  <g stroke="#444444" stroke-width="1.4" fill="none" stroke-linecap="round">
+                    <path d="M 35,92 L 72,26 L 108,92" />
+                    <path d="M 74,92 L 106,36 L 134,92" />
+                    <line x1="72" y1="26" x2="72" y2="92" stroke-dasharray="2 2" />
+                    <line x1="53" y1="60" x2="91" y2="60" />
+                    <line x1="53" y1="60" x2="72" y2="92" />
+                    <line x1="91" y1="60" x2="72" y2="92" />
+                  </g>
+                  <g stroke="#005432" stroke-width="1.5" fill="none">
+                    <circle cx="192" cy="58" r="32" stroke-dasharray="3 3" stroke="#117ACA" stroke-width="0.9" />
+                    <path d="M 215,34 A 32,32 0 1,0 215,82" stroke-width="4" />
+                    <ellipse cx="192" cy="58" rx="22" ry="17" stroke="#444" stroke-width="1.2" />
+                    <text x="192" y="63" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="14" font-weight="700" fill="#444">aci</text>
+                  </g>
+                  <g stroke="#444444" stroke-width="1.4" fill="none">
+                    <rect x="258" y="38" width="24" height="54" />
+                    <line x1="263" y1="16" x2="263" y2="38" />
+                    <line x1="268" y1="16" x2="268" y2="38" />
+                    <line x1="273" y1="16" x2="273" y2="38" />
+                    <line x1="278" y1="16" x2="278" y2="38" />
+                    <line x1="260" y1="23" x2="281" y2="23" />
+                    <line x1="260" y1="30" x2="281" y2="30" />
+                    <text x="295" y="30" font-family="Montserrat, sans-serif" font-size="8" fill="#117ACA">4Ø REBAR</text>
+                    <text x="295" y="66" font-family="Montserrat, sans-serif" font-size="8" fill="#117ACA">RC COL.</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Interactive Breakdown Cards (A, C, I) -->
+            <div class="lg:col-span-6 space-y-4">
+              <p class="text-sm text-gray-600 font-tajawal mb-2">
+                يُكوّن التكوين الهندسي للشعار الأحرف الثلاثة (<span class="font-en font-extrabold text-structuralBlack">A - C - I</span>) بأسلوب بصري يربط المكان بالتخصص والمرجعية الدولية:
+              </p>
+
+              <!-- Letter A Card -->
+              <div id="card-logo-A" onclick="highlightLogoPart('A')" class="cursor-pointer border-2 border-structuralBlack rounded-xl p-5 bg-white hover:bg-concreteLight transition-all">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-lg bg-structuralBlack text-white font-en font-extrabold text-lg flex items-center justify-center">A</span>
+                  <div>
+                    <h3 class="font-extrabold text-base text-structuralBlack">جبال السروات الحديدية (رمز الثبات والصلابة)</h3>
+                    <span class="text-xs text-concreteGrey font-en font-semibold">STEEL TRUSS MOUNTAINS • ASIR & ABHA</span>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 font-tajawal leading-relaxed">
+                  قمم جبلية حادة مستلهمة من سلسلة جبال السروات في منطقة عسير، مصممة بهيكل جملوني فولاذي (<span class="font-en font-semibold">Steel Truss</span>) يعكس الثبات والشموخ والانضباط الهندسي، ويشكّل بصريًا الحرف الأول (<span class="font-en font-bold">A</span>).
+                </p>
+              </div>
+
+              <!-- Letter C Card -->
+              <div id="card-logo-C" onclick="highlightLogoPart('C')" class="cursor-pointer border-2 border-kkuGreen rounded-xl p-5 bg-white hover:bg-concreteLight transition-all">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-lg bg-kkuGreen text-white font-en font-extrabold text-lg flex items-center justify-center">C</span>
+                  <div>
+                    <h3 class="font-extrabold text-base text-kkuGreen">القوس الأخضر المحتضن لشعار ACI (رمز الانتماء والترابط)</h3>
+                    <span class="text-xs text-concreteGrey font-en font-semibold">KKU GREEN EMBRACING ARC</span>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 font-tajawal leading-relaxed">
+                  قوس سميك باللون الأخضر الرسمي لجامعة الملك خالد (<span class="font-en font-bold">#005432</span>) يحتضن الشعار الرسمي للمعهد الأمريكي للخرسانة (<span class="font-en font-bold">ACI</span>) بألوانه المعتمدة، ليجسد الانتماء المؤسسي والترابط الطلابي ويشكّل الحرف الثاني (<span class="font-en font-bold">C</span>).
+                </p>
+              </div>
+
+              <!-- Letter I Card -->
+              <div id="card-logo-I" onclick="highlightLogoPart('I')" class="cursor-pointer border-2 border-concreteGrey rounded-xl p-5 bg-white hover:bg-concreteLight transition-all">
+                <div class="flex items-center gap-3 mb-2">
+                  <span class="w-9 h-9 rounded-lg bg-concreteGrey text-white font-en font-extrabold text-lg flex items-center justify-center">I</span>
+                  <div>
+                    <h3 class="font-extrabold text-base text-structuralBlack">العمود الخرساني المسلح (رمز جوهر التخصص والقوة)</h3>
+                    <span class="text-xs text-concreteGrey font-en font-semibold">REINFORCED CONCRETE COLUMN & REBAR</span>
+                  </div>
+                </div>
+                <p class="text-sm text-gray-700 font-tajawal leading-relaxed">
+                  قطاع عمود خرساني رمادي (<span class="font-en font-bold">#808080</span>) تبرز من أعلاه 4 أسياخ تسليح فولاذية مربوطة بكانات أفقية، ليمثل جوهر تخصص الهندسة المدنية وتكنولوجيا الخرسانة المسلحة ويشكّل الحرف الثالث (<span class="font-en font-bold">I</span>).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE BRAND COLOR PALETTE (لوحة الألوان الرسمية السبعة) -->
+        <div class="mb-14">
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-extrabold text-kkuGreen">OFFICIAL COLOR SYSTEM</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack">لوحة الألوان الرسمية المعتمدة (انقر لنسخ الكود)</h2>
+            </div>
+            <span class="text-xs text-gray-600 font-bold">7 ألوان معتمدة في دليل الهوية البصرية</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Color 1: #005432 -->
+            <button onclick="copyColorHex('#005432', 'أخضر جامعة الملك خالد')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#005432] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">PRIMARY BRAND</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#005432</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">الأخضر العميق (KKU Green)</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">اللون الأساسي للهوية والانتماء لجامعة الملك خالد والقوس المحتضن.</p>
+              </div>
+            </button>
+
+            <!-- Color 2: #000000 -->
+            <button onclick="copyColorHex('#000000', 'الأسود الإنشائي')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#000000] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-white/15 px-2 py-0.5 rounded w-fit">STRUCTURAL CONTRAST</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#000000</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">الأسود الإنشائي</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">العناوين الرئيسية، الهياكل الخطية، الجبال الحديدية، وأسياخ التسليح.</p>
+              </div>
+            </button>
+
+            <!-- Color 3: #808080 -->
+            <button onclick="copyColorHex('#808080', 'الرمادي الخرساني')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#808080] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">CONCRETE SURFACE</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#808080</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">الرمادي الخرساني</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">العمود الخرساني في الشعار، النصوص الثانوية، والشارات التنظيمية.</p>
+              </div>
+            </button>
+
+            <!-- Color 4: #117ACA -->
+            <button onclick="copyColorHex('#117ACA', 'أزرق ACI التقني')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#117ACA] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">ACADEMIC & TECHNICAL</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#117ACA</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">أزرق ACI التقني</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">الإبراز الأكاديمي، الكودات الهندسية، والنشرة العلمية الأسبوعية.</p>
+              </div>
+            </button>
+
+            <!-- Color 5: #EB1923 -->
+            <button onclick="copyColorHex('#EB1923', 'أحمر ACI التنبيهي')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#EB1923] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">LIVE & FEATURED</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#EB1923</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">أحمر ACI التنبيهي</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">شارات البث المباشر، التنبيهات الهامة، وإعلانات الفعاليات المميزة.</p>
+              </div>
+            </button>
+
+            <!-- Color 6: #F37014 -->
+            <button onclick="copyColorHex('#F37014', 'برتقالي ACI الابتكاري')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#F37014] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">WORKSHOPS & INNOVATION</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#F37014</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">برتقالي ACI الابتكاري</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">الورش التطبيقية، الابتكار الهندسي، والهاكاثونات الطلابية.</p>
+              </div>
+            </button>
+
+            <!-- Color 7: #4CBC36 -->
+            <button onclick="copyColorHex('#4CBC36', 'أخضر ACI الحيوي')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#4CBC36] p-4 flex flex-col justify-between text-white">
+                <span class="text-[11px] font-en font-bold bg-black/25 px-2 py-0.5 rounded w-fit">SUSTAINABILITY & GROWTH</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#4CBC36</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">أخضر ACI الحيوي</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">الخرسانة المستدامة، الحلول البيئية الخضراء، ومؤشرات النمو.</p>
+              </div>
+            </button>
+
+            <!-- Architectural Surfaces Card -->
+            <button onclick="copyColorHex('#F4F5F6', 'السطح الخرساني الفاتح')" class="text-right bg-white border-2 border-structuralBlack rounded-2xl overflow-hidden shadow-architectural arch-card group focus:outline-none">
+              <div class="h-28 bg-[#F4F5F6] border-b border-gray-200 p-4 flex flex-col justify-between text-structuralBlack">
+                <span class="text-[11px] font-en font-bold bg-structuralBlack text-white px-2 py-0.5 rounded w-fit">ARCHITECTURAL PLANE</span>
+                <span class="font-en font-extrabold text-lg tracking-wider">#F4F5F6</span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-extrabold text-sm text-structuralBlack">الأسطح المعمارية الفاتحة</h3>
+                  <span class="text-xs font-bold text-kkuGreen group-hover:underline">نسخ</span>
+                </div>
+                <p class="text-xs text-gray-600 mt-1.5 font-tajawal">خلفيات البطاقات البيضاء (#FFFFFF) والأسطح الخرسانية (#F4F5F6 / #EAECEF).</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Typography, Architectural Patterns & Logo Usage Rules -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-6 bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-8 shadow-architectural">
+            <span class="text-xs font-extrabold text-aciBlue font-en">TYPOGRAPHY SYSTEM</span>
+            <h3 class="text-2xl font-extrabold text-structuralBlack mt-1 mb-5">الخطوط المعتمدة (العربية والإنجليزية)</h3>
+
+            <div class="space-y-4">
+              <div class="bg-concreteLight rounded-xl p-4 border border-structuralBlack/15">
+                <div class="flex items-center justify-between text-xs text-concreteGrey mb-2">
+                  <span class="font-bold">الخط العربي الأساسي: Cairo & Tajawal</span>
+                  <span class="font-en">WEIGHTS: 300 • 400 • 700 • 800</span>
+                </div>
+                <div class="text-2xl font-extrabold text-structuralBlack mb-1">الريادة في هندسة الخرسانة (Normal / Bold)</div>
+                <div class="text-base font-light text-gray-700 font-tajawal">تطوير مهارات طلاب الهندسة المدنية وفق المعايير العالمية (Light 300)</div>
+              </div>
+
+              <div class="bg-concreteLight rounded-xl p-4 border border-structuralBlack/15">
+                <div class="flex items-center justify-between text-xs text-concreteGrey mb-2">
+                  <span class="font-bold">الخط الإنجليزي للمصطلحات: Montserrat</span>
+                  <span class="font-en">ACRONYMS & CODES</span>
+                </div>
+                <div class="font-en text-2xl font-extrabold text-kkuGreen mb-1">ACI • KKU • KSA • STUDENT CHAPTER</div>
+                <div class="font-en text-sm font-light text-gray-700">Building Code Requirements for Structural Concrete (ACI 318)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-8 shadow-architectural">
+            <span class="text-xs font-extrabold text-kkuGreen font-en">PATTERNS & USAGE RULES</span>
+            <h3 class="text-2xl font-extrabold text-structuralBlack mt-1 mb-4">النقوش الهندسية وإرشادات استخدام الشعار</h3>
+
+            <div class="border-2 border-structuralBlack rounded-xl overflow-hidden mb-5">
+              <div class="bg-structuralBlack text-white text-[11px] px-3 py-1.5 flex justify-between font-bold">
+                <span>النقش المعماري للمباني والرافعات البرجية</span>
+                <span class="font-en">ARCHITECTURAL LINE-ART</span>
+              </div>
+              <div class="h-24 bg-white">
+                <svg class="w-full h-full" preserveAspectRatio="none">
+                  <rect width="100%" height="100%" fill="url(#arch-skyline-light)" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="bg-aciVibrantGreen/10 border border-aciVibrantGreen rounded-xl p-3.5">
+                <div class="font-extrabold text-kkuGreen mb-1.5">✓ الاستخدامات الصحيحة</div>
+                <ul class="space-y-1 text-gray-700 font-tajawal">
+                  <li>• ترك مساحة أمان كافية حول الشعار.</li>
+                  <li>• استخدام الشعار على خلفيات بيضاء أو خرسانية فاتحة.</li>
+                  <li>• الحفاظ على ألوان شعار ACI الداخلية دون تعديل.</li>
+                </ul>
+              </div>
+              <div class="bg-aciRed/10 border border-aciRed rounded-xl p-3.5">
+                <div class="font-extrabold text-aciRed mb-1.5">✕ محظورات الاستخدام</div>
+                <ul class="space-y-1 text-gray-700 font-tajawal">
+                  <li>• يُمنع مطّ الشعار أو تغيير نسب أبعاده الهندسية.</li>
+                  <li>• يُمنع وضع الشعار الملون على خلفيات مزدحمة.</li>
+                  <li>• يُمنع فصل العناصر الثلاثة عن اسم الفرع.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 3: صفحة المنجزات والإحصائيات (ACHIEVEMENTS & IMPACT)             -->
+    <!-- ===================================================================== -->
+    <section id="page-achievements" class="page-section">
+      <div class="bg-white border-b-2 border-structuralBlack concrete-diagonal-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-3xl">
+              <span class="inline-block bg-kkuGreen text-white font-en text-xs font-bold px-3 py-1 rounded-md mb-3">ANNUAL REPORT DATA • 2025–2026</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-structuralBlack mb-3">المنجزات والإحصائيات والأثر الهندسي</h1>
+              <p class="text-base sm:text-lg text-gray-700 font-tajawal leading-relaxed">
+                حصاد برامج ومبادرات الفرع الطلابي للمعهد الأمريكي للخرسانة بجامعة الملك خالد، موثقًا بالأرقام والمشاريع الميدانية والابتكارات الهندسية.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Key Season Statistics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architecturalGreen">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-concreteGrey">إجمالي الوصول</span>
+              <span class="w-3 h-3 rounded-full bg-kkuGreen"></span>
+            </div>
+            <div class="font-en text-4xl font-extrabold text-kkuGreen">+1,800</div>
+            <div class="text-base font-extrabold text-structuralBlack mt-1">مستفيد ومشارك</div>
+            <p class="text-xs text-gray-600 mt-2 font-tajawal">من طلاب وطالبات الهندسة والمهتمين بالقطاع الإنشائي.</p>
+          </div>
+
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-concreteGrey">الحراك العلمي</span>
+              <span class="w-3 h-3 rounded-full bg-aciBlue"></span>
+            </div>
+            <div class="font-en text-4xl font-extrabold text-aciBlue">+27</div>
+            <div class="text-base font-extrabold text-structuralBlack mt-1">برنامجًا وفعالية نوعية</div>
+            <p class="text-xs text-gray-600 mt-2 font-tajawal">شملت الدورات التطبيقية، الزيارات الميدانية، واللقاءات.</p>
+          </div>
+
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-concreteGrey">العطاء التطوعي</span>
+              <span class="w-3 h-3 rounded-full bg-aciOrange"></span>
+            </div>
+            <div class="font-en text-4xl font-extrabold text-aciOrange">+200</div>
+            <div class="text-base font-extrabold text-structuralBlack mt-1">ساعة تطوعية ومجتمعية</div>
+            <p class="text-xs text-gray-600 mt-2 font-tajawal">في خدمة المجتمع الجامعي والمبادرات الإنسانية بأبها.</p>
+          </div>
+
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-concreteGrey">التكامل المؤسسي</span>
+              <span class="w-3 h-3 rounded-full bg-aciVibrantGreen"></span>
+            </div>
+            <div class="font-en text-4xl font-extrabold text-aciVibrantGreen">+20</div>
+            <div class="text-base font-extrabold text-structuralBlack mt-1">شراكة استراتيجية ومجتمعية</div>
+            <p class="text-xs text-gray-600 mt-2 font-tajawal">مع المصانع، الجهات الحكومية، والجمعيات المهنية.</p>
+          </div>
+        </div>
+
+        <!-- Delivery Mode Visual Split Bar (63.2% In-Person vs 36.8% Virtual) -->
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-8 shadow-architectural mb-12">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-xl font-extrabold text-structuralBlack">التوزيع المنهجي لأنماط تنفيذ البرامج والفعاليات</h2>
+              <p class="text-xs sm:text-sm text-gray-600 font-tajawal">تركيز مكثف على التجربة الميدانية والمعملية المباشرة مع استثمار المنصات الرقمية لتوسيع دائرة الاستفادة.</p>
+            </div>
+            <span class="font-en text-xs font-bold bg-concreteLight px-3 py-1 rounded border border-structuralBlack/20">DELIVERY MODE RATIO</span>
+          </div>
+
+          <div class="w-full h-11 rounded-xl overflow-hidden flex border-2 border-structuralBlack font-en font-extrabold text-sm">
+            <div style="width: 63.2%" class="bg-kkuGreen text-white flex items-center justify-center gap-2 px-3 transition-all">
+              <span>63.2%</span>
+              <span class="font-cairo text-xs sm:text-sm font-bold">حضوري وميداني</span>
+            </div>
+            <div style="width: 36.8%" class="bg-aciBlue text-white flex items-center justify-center gap-2 px-3 transition-all">
+              <span>36.8%</span>
+              <span class="font-cairo text-xs sm:text-sm font-bold">عن بُعد</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 text-xs">
+            <div class="flex items-center gap-2.5 bg-kkuGreen/10 p-3 rounded-lg border border-kkuGreen/25">
+              <span class="w-3.5 h-3.5 rounded bg-kkuGreen flex-shrink-0"></span>
+              <span class="font-bold text-structuralBlack">63.2% حضوري وميداني:</span>
+              <span class="text-gray-700">زيارات المصانع والمختبرات والمشاريع الكبرى وورش المعامل.</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-aciBlue/10 p-3 rounded-lg border border-aciBlue/25">
+              <span class="w-3.5 h-3.5 rounded bg-aciBlue flex-shrink-0"></span>
+              <span class="font-bold text-structuralBlack">36.8% عن بُعد:</span>
+              <span class="text-gray-700">الدورات التطويرية، المساحات الحوارية، وبرامج التأهيل المهني.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Pillars of Impact -->
+        <div class="mb-14">
+          <h2 class="text-2xl font-extrabold text-structuralBlack mb-6">أثر ومخرجات الأنشطة (4 ركائز أساسية)</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-structuralBlack text-white rounded-2xl p-6 border-2 border-structuralBlack">
+              <div class="text-aciVibrantGreen font-en font-extrabold text-xs mb-2">01 • INSTITUTIONAL</div>
+              <h3 class="text-lg font-extrabold mb-2">الأثر المؤسسي</h3>
+              <p class="text-sm text-gray-300 font-tajawal leading-relaxed">
+                ترسيخ مكانة الفرع كأول فرع طلابي معتمد لـ ACI بالمملكة وتأسيس نموذج حوكمة ولجان مستدامة.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border-2 border-structuralBlack">
+              <div class="text-kkuGreen font-en font-extrabold text-xs mb-2">02 • PROFESSIONAL</div>
+              <h3 class="text-lg font-extrabold text-structuralBlack mb-2">الأثر المهني</h3>
+              <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+                رفع جاهزية الطلاب لسوق العمل والتدريب الصيفي وربطهم المباشر بالجهات الهندسية والصناعية.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border-2 border-structuralBlack">
+              <div class="text-aciOrange font-en font-extrabold text-xs mb-2">03 • PRACTICAL</div>
+              <h3 class="text-lg font-extrabold text-structuralBlack mb-2">الأثر التطبيقي والعملي</h3>
+              <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+                تمكين الطلاب من معاينة اختبارات الجودة، خطوط إنتاج الأسمنت، وتقنيات التدعيم الإنشائي ميدانيًا.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 border-2 border-structuralBlack">
+              <div class="text-aciBlue font-en font-extrabold text-xs mb-2">04 • ACADEMIC</div>
+              <h3 class="text-lg font-extrabold text-structuralBlack mb-2">الأثر الأكاديمي</h3>
+              <p class="text-sm text-gray-600 font-tajawal leading-relaxed">
+                إثراء المحتوى العلمي حول كودات ACI والخرسانة المستدامة وتحفيز البحث والابتكار الطلابي.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filterable Achievements Archive -->
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack">سجل المنجزات والمشاريع الموثّق</h2>
+              <p class="text-sm text-gray-600 font-tajawal mt-1">تصفية شاملة لكافة الزيارات الميدانية، المشاريع الابتكارية، الدورات، والمبادرات المجتمعية.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mb-8" role="tablist">
+            <button onclick="filterAchievements('all')" data-ach-tab="all" class="ach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+              الكل (17)
+            </button>
+            <button onclick="filterAchievements('field')" data-ach-tab="field" class="ach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+              زيارات ميدانية (7)
+            </button>
+            <button onclick="filterAchievements('projects')" data-ach-tab="projects" class="ach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+              مشاريع وابتكارات هندسية (4)
+            </button>
+            <button onclick="filterAchievements('courses')" data-ach-tab="courses" class="ach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+              دورات ولقاءات (3)
+            </button>
+            <button onclick="filterAchievements('community')" data-ach-tab="community" class="ach-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+              مبادرات مجتمعية (3)
+            </button>
+          </div>
+
+          <div id="achievements-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 4: صفحة النشرة الأسبوعية (WEEKLY NEWSLETTER PAGE)                -->
+    <!-- ===================================================================== -->
+    <section id="page-newsletter" class="page-section">
+      <div class="bg-white border-b-2 border-structuralBlack concrete-diagonal-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="inline-block bg-aciBlue text-white font-en text-xs font-bold px-3 py-1 rounded-md mb-3">ACI KKU WEEKLY DIGEST</span>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-structuralBlack mb-2">النشرة الأسبوعية للخرسانة والهندسة الإنشائية</h1>
+              <p class="text-base text-gray-700 font-tajawal">إصدار علمي أسبوعي تُعدّه لجنة الأبحاث والتقارير لتبسيط كودات ACI وأحدث تقنيات الخرسانة.</p>
+            </div>
+            <div class="bg-structuralBlack text-white px-4 py-3 rounded-xl border-2 border-structuralBlack">
+              <div class="text-[11px] font-en text-aciVibrantGreen font-bold">CURRENT ISSUE</div>
+              <div class="text-lg font-extrabold">العدد #15 • الإصدار الحالي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- FEATURED CURRENT ISSUE (#15) -->
+        <article class="bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-10 shadow-architecturalGreen mb-14">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-structuralBlack/10 pb-5 mb-6">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="bg-aciRed text-white text-xs font-extrabold px-3 py-1 rounded-md">العدد المميز #15</span>
+              <span class="bg-kkuGreen/10 text-kkuGreen text-xs font-bold px-3 py-1 rounded-md">تكنولوجيا الخرسانة والتدعيم الإنشائي</span>
+              <span class="font-en text-xs font-bold text-concreteGrey">ACI 440 & ACI 318</span>
+            </div>
+            <span class="text-xs font-bold text-concreteGrey">مدة القراءة: 5 دقائق • إعداد: لجنة الأبحاث والتقارير</span>
+          </div>
+
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack leading-snug mb-5">
+            الخرسانة المستدامة عالية الأداء وتقنيات تدعيم العناصر الإنشائية بألياف الكربون (<span class="font-en text-kkuGreen">CFRP</span>) وفق إرشادات <span class="font-en text-aciBlue">ACI 440</span>
+          </h2>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 space-y-4 text-gray-700 font-tajawal text-base leading-relaxed">
+              <p>
+                يشهد قطاع التشييد الحديث تحولًا متسارعًا نحو إطالة العمر الافتراضي للمنشآت الخرسانية القائمة وتقليل البصمة الكربونية للمواد الإنشائية. وتبرز <strong>الخرسانة المستدامة عالية الأداء (Sustainable High-Performance Concrete)</strong> كحل هندسي متكامل يعتمد على استبدال نسب مدروسة من الأسمنت البورتلاندي بمواد إسمنتية تكميلية (<span class="font-en font-semibold">SCMs</span>) مثل الرماد المتطاير وغبار السيليكا، مما يقلل النفاذية ويرفع المقاومة الكيميائية والميكانيكية.
+              </p>
+              <p>
+                وعلى صعيد إعادة تأهيل المنشآت القائمة، توفر أنظمة البوليمرات المقواة بألياف الكربون (<span class="font-en font-bold">CFRP - Carbon Fiber Reinforced Polymers</span>) المعتمدة ضمن سلسلة إرشادات (<span class="font-en font-bold">ACI 440.2R</span>) قدرة فائقة على زيادة مقاومة الانحناء والقص والانضغاط للأعمدة والكمرات الخرسانية دون إضافة أوزان ميتة تُذكر، وبسرعة تنفيذ عالية تتفوق على الطرق التقليدية.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-concreteLight p-4 rounded-xl border border-structuralBlack/15">
+                  <div class="font-en font-extrabold text-kkuGreen text-lg">10x</div>
+                  <div class="text-xs font-bold text-structuralBlack mt-0.5">نسبة المقاومة إلى الوزن مقارنة بالفولاذ</div>
+                </div>
+                <div class="bg-concreteLight p-4 rounded-xl border border-structuralBlack/15">
+                  <div class="font-en font-extrabold text-aciBlue text-lg">-35%</div>
+                  <div class="text-xs font-bold text-structuralBlack mt-0.5">خفض الانبعاثات الكربونية بالخلطات الخضراء</div>
+                </div>
+                <div class="bg-concreteLight p-4 rounded-xl border border-structuralBlack/15">
+                  <div class="font-en font-extrabold text-aciOrange text-lg">ACI 440.2R</div>
+                  <div class="text-xs font-bold text-structuralBlack mt-0.5">المرجع الدولي لتصميم التدعيم بالألياف</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Highlighted ACI 318 Weekly Code Insight Box -->
+            <div class="lg:col-span-4">
+              <div class="bg-structuralBlack text-white rounded-2xl p-6 border-2 border-structuralBlack h-full flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="bg-aciBlue text-white font-en text-[11px] font-extrabold px-2.5 py-1 rounded">ACI 318 CODE INSIGHT</span>
+                    <span class="text-aciVibrantGreen font-en text-xs font-bold">§ 19.3 & 20.5</span>
+                  </div>
+                  <h3 class="text-lg font-extrabold text-white mb-3">فقرة كود ACI الأسبوعية</h3>
+                  <p class="text-sm text-gray-200 font-tajawal leading-relaxed mb-4">
+                    يُشدد كود الخرسانة الإنشائية (<span class="font-en font-bold text-aciBlue">ACI 318</span>) في متطلبات الديمومة (<span class="font-en">Durability Requirements</span>) على تصنيف فئات التعرض البيئي (<span class="font-en font-bold">F, S, P, C</span>) لتحديد الحد الأقصى لنسبة الماء إلى المواد الإسمنتية (<span class="font-en font-bold">w/cm</span>) والحد الأدنى لمقاومة الانضغاط (<span class="font-en font-bold">f'c</span>).
+                  </p>
+                  <div class="bg-white/10 rounded-xl p-3.5 text-xs text-gray-200 space-y-1.5 border border-white/15">
+                    <div class="font-bold text-aciVibrantGreen">قاعدة هندسية سريعة:</div>
+                    <p>الحفاظ على الغطاء الخرساني (<span class="font-en">Concrete Cover</span>) وفق جدول <span class="font-en">20.5.1.3.1</span> هو خط الدفاع الأول لحماية حديد التسليح من التآكل وإطالة عمر المنشأ.</p>
+                  </div>
+                </div>
+                <div class="mt-5 pt-3 border-t border-white/15 text-[11px] font-en text-gray-400">
+                  REF: ACI 318 BUILDING CODE REQUIREMENTS
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ARCHIVE OF PAST WEEKLY ISSUES -->
+        <div class="mb-14">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-2xl font-extrabold text-structuralBlack">أرشيف الأعداد السابقة من النشرة الأسبوعية</h2>
+            <span class="text-xs font-bold text-concreteGrey">انقر لقراءة العدد كاملاً</span>
+          </div>
+
+          <div id="newsletter-archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- NEWSLETTER SUBSCRIPTION BOX -->
+        <div class="bg-kkuGreen text-white rounded-2xl p-7 sm:p-10 border-2 border-structuralBlack shadow-architectural">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-6 space-y-3">
+              <span class="inline-block bg-white/15 text-white font-en text-xs font-bold px-3 py-1 rounded">SUBSCRIBE TO ACI KKU DIGEST</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">اشترك في النشرة الهندسية الأسبوعية</h2>
+              <p class="text-sm sm:text-base text-white/90 font-tajawal leading-relaxed">
+                احصل كل أسبوع على ملخصات كودات ACI، أحدث ابتكارات الخرسانة، وإشعارات الفعاليات والدورات التطبيقية مباشرة عبر بريدك الإلكتروني.
+              </p>
+            </div>
+
+            <div class="lg:col-span-6">
+              <form id="newsletter-sub-form" onsubmit="handleNewsletterSubmit(event)" class="bg-white text-structuralBlack rounded-xl p-5 sm:p-6 border-2 border-structuralBlack space-y-4">
+                <div>
+                  <label for="sub-email" class="block text-xs font-extrabold text-structuralBlack mb-1.5">البريد الإلكتروني الجامعي أو المهني *</label>
+                  <input type="email" id="sub-email" required placeholder="example@kku.edu.sa" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-en" dir="ltr" />
+                </div>
+                <div>
+                  <label for="sub-track" class="block text-xs font-extrabold text-structuralBlack mb-1.5">المسار الهندسي المفضّل *</label>
+                  <select id="sub-track" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-bold bg-white">
+                    <option value="تكنولوجيا الخرسانة والمواد">تكنولوجيا الخرسانة والمواد المستدامة</option>
+                    <option value="التصميم الإنشائي وكودات ACI">التصميم الإنشائي وكودات ACI 318 / 440</option>
+                    <option value="التدريب والتطوير المهني">التدريب الصيفي والتطوير المهني</option>
+                  </select>
+                </div>
+                <button type="submit" class="w-full bg-structuralBlack hover:bg-kkuGreen text-white font-extrabold text-sm py-3 rounded-lg transition-colors">
+                  تأكيد الاشتراك في النشرة الأسبوعية
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 5: صفحة إعلان الفعاليات (EVENTS ANNOUNCEMENT PAGE)               -->
+    <!-- ===================================================================== -->
+    <section id="page-events" class="page-section">
+      <div class="bg-white border-b-2 border-structuralBlack concrete-diagonal-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="max-w-3xl">
+              <div class="inline-flex items-center gap-2 bg-aciRed text-white text-xs font-extrabold px-3 py-1 rounded-md mb-3">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                <span>SEASON CALENDAR • التسجيل متاح</span>
+              </div>
+              <h1 class="text-3xl sm:text-4xl font-extrabold text-structuralBlack mb-3">إعلان الفعاليات والبرامج القادمة</h1>
+              <p class="text-base sm:text-lg text-gray-700 font-tajawal leading-relaxed">
+                بادر بحجز مقعدك في الدورات التطبيقية، الزيارات الميدانية، المساحات الحوارية، وبرامج التأهيل للتدريب الصيفي التي ينظمها الفرع لشطري الطلاب والطالبات.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="flex flex-wrap gap-2 mb-8">
+          <button onclick="filterEvents('all')" data-evt-tab="all" class="evt-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+            جميع الفعاليات (5)
+          </button>
+          <button onclick="filterEvents('courses')" data-evt-tab="courses" class="evt-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+            دورات تقنية (2)
+          </button>
+          <button onclick="filterEvents('field')" data-evt-tab="field" class="evt-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+            زيارات ميدانية (1)
+          </button>
+          <button onclick="filterEvents('training')" data-evt-tab="training" class="evt-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+            تدريب صيفي (1)
+          </button>
+          <button onclick="filterEvents('spaces')" data-evt-tab="spaces" class="evt-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-structuralBlack transition-all">
+            لقاءات حوارية (1)
+          </button>
+        </div>
+
+        <div id="events-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 6: صفحة إعلان الشراكات (PARTNERSHIPS ANNOUNCEMENT PAGE)          -->
+    <!-- ===================================================================== -->
+    <section id="page-partnerships" class="page-section">
+      <div class="bg-white border-b-2 border-structuralBlack concrete-diagonal-bg py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="max-w-3xl">
+            <span class="inline-block bg-kkuGreen text-white font-en text-xs font-bold px-3 py-1 rounded-md mb-3">STRATEGIC ALLIANCES</span>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-structuralBlack mb-3">شركاء النجاح وبوابة الشراكات الاستراتيجية</h1>
+            <p class="text-base sm:text-lg text-gray-700 font-tajawal leading-relaxed">
+              نعتز بشراكاتنا المثمرة مع نخبة من المصانع الوطنية، الجهات الحكومية، الجمعيات المهنية، والمؤسسات المجتمعية التي أسهمت في تمكين طلاب الهندسة المدنية بجامعة الملك خالد.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack mb-8">شركاء النجاح الاستراتيجيون</h2>
+
+          <div class="space-y-10">
+            <!-- Category 1: القطاع الصناعي والإنشائي -->
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-3 h-3 rounded-sm bg-kkuGreen"></span>
+                <h3 class="text-lg font-extrabold text-kkuGreen">القطاع الصناعي والإنشائي</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-kkuGreen/10 border border-kkuGreen text-kkuGreen font-en font-extrabold text-sm flex items-center justify-center mb-3">SPCC</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">شركة أسمنت المنطقة الجنوبية</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Southern Province Cement Co.</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">شريك صناعي رئيسي في الزيارات الميدانية لخطوط إنتاج الأسمنت ومختبرات الجودة.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-structuralBlack text-white font-en font-extrabold text-xs flex items-center justify-center mb-3">POINT</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">مشروع ذا بوينت</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">The Point Project</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">تعاون ميداني لاستعراض تقنيات التنفيذ الإنشائي والمعماري الحديث بأبها.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciBlue/10 border border-aciBlue text-aciBlue font-en font-extrabold text-xs flex items-center justify-center mb-3">ABHA</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">أبها ووك</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Abha Walk</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">استضافة الجولات الهندسية لدراسة تطبيقات الخرسانة المعمارية في المرافق الحديثة.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciOrange/10 border border-aciOrange text-aciOrange font-en font-extrabold text-xs flex items-center justify-center mb-3">KHAYAL</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">خيال ووك بوليفارد</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Khayal Walk Boulevard</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">شريك ميداني في تعريف الطلاب بمراحل إدارة وتنفيذ المشاريع التجارية الكبرى.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 2: الجهات الحكومية والمؤسسية -->
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-3 h-3 rounded-sm bg-aciBlue"></span>
+                <h3 class="text-lg font-extrabold text-aciBlue">الجهات الحكومية والمؤسسية</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card flex items-start gap-4">
+                  <div class="w-14 h-14 rounded-xl bg-kkuGreen text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">ASEER</div>
+                  <div>
+                    <h4 class="font-extrabold text-base text-structuralBlack">أمانة منطقة عسير</h4>
+                    <p class="text-xs font-en text-concreteGrey font-semibold">Aseer Municipality</p>
+                    <p class="text-xs text-gray-600 mt-2 font-tajawal">التعاون في الزيارات الهندسية لمختبرات ضبط الجودة ومركز عمليات أجاويد التنموي ومشاريع البنية التحتية.</p>
+                  </div>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card flex items-start gap-4">
+                  <div class="w-14 h-14 rounded-xl bg-aciBlue text-white font-en font-extrabold text-xs flex items-center justify-center flex-shrink-0">CHAMBER</div>
+                  <div>
+                    <h4 class="font-extrabold text-base text-structuralBlack">غرفة أبها</h4>
+                    <p class="text-xs font-en text-concreteGrey font-semibold">Abha Chamber</p>
+                    <p class="text-xs text-gray-600 mt-2 font-tajawal">دعم المبادرات الطلابية الريادية وتعزيز التواصل بين طلاب الهندسة وقطاع الأعمال بالمنطقة.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 3: الجهات العلمية والمهنية -->
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-3 h-3 rounded-sm bg-aciOrange"></span>
+                <h3 class="text-lg font-extrabold text-aciOrange">الجهات العلمية والمهنية</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-kkuGreen/10 border border-kkuGreen text-kkuGreen font-en font-extrabold text-xs flex items-center justify-center mb-3">SFES</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">جمعية مهندسات سعوديات</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Saudi Female Engineers Society</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">شراكة مهنية لتمكين طالبات الهندسة المدنية وتنظيم اللقاءات الإرشادية والتطويرية.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciBlue/10 border border-aciBlue text-aciBlue font-en font-extrabold text-xs flex items-center justify-center mb-3">CEBI</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">معهد بناء المهندس المدني</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Civil Engineer Building Institute</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">تقديم البرامج التدريبية المتخصصة في التصميم الإنشائي والتطبيقات الهندسية الحديثة.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-structuralBlack text-white font-en font-extrabold text-xs flex items-center justify-center mb-3">SAMC</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">الجمعية السعودية للإعلام والاتصال</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Saudi Association for Media & Communication</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">تطوير مهارات الاتصال المؤسسي وصناعة المحتوى الهندسي الاحترافي.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category 4: الشركاء الإعلاميون والمجتمعيون -->
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-3 h-3 rounded-sm bg-aciVibrantGreen"></span>
+                <h3 class="text-lg font-extrabold text-structuralBlack">الشركاء الإعلاميون والمجتمعيون</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciRed/10 border border-aciRed text-aciRed font-en font-extrabold text-xs flex items-center justify-center mb-3">BARQ</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">فريق برق الإعلامي</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">BARQ Media Team</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">التغطية الإعلامية والتوثيق المرئي للفعاليات والزيارات الميدانية.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciOrange/10 border border-aciOrange text-aciOrange font-en font-extrabold text-xs flex items-center justify-center mb-3">WORK</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">وورك كورنر</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Work Corner</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">توفير مساحات العمل المشتركة والبيئة الداعمة لاجتماعات وورش فرق العمل.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-kkuGreen/10 border border-kkuGreen text-kkuGreen font-en font-extrabold text-xs flex items-center justify-center mb-3">SINDAL</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">مبادرة سندال</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Sindal Initiative</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">التكامل في المبادرات التطويرية والتمكين المجتمعي والشبابي.</p>
+                </div>
+
+                <div class="bg-white border-2 border-structuralBlack rounded-xl p-5 arch-card">
+                  <div class="w-12 h-12 rounded-xl bg-aciVibrantGreen/10 border border-aciVibrantGreen text-kkuGreen font-en font-extrabold text-xs flex items-center justify-center mb-3">ABAA</div>
+                  <h4 class="font-extrabold text-base text-structuralBlack">جمعية آباء لرعاية الأيتام</h4>
+                  <p class="text-xs font-en text-concreteGrey font-semibold mt-0.5">Aba'a Association</p>
+                  <p class="text-xs text-gray-600 mt-2 font-tajawal">شريك المسؤولية الاجتماعية في المبادرات الإنسانية وزيارات المعايدة.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARTNERSHIP PACKAGES FOR THE NEW SEASON -->
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 sm:p-10 shadow-architectural">
+          <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="bg-kkuGreen text-white text-xs font-bold px-3 py-1 rounded-full">فرص التعاون للموسم الجديد</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-structuralBlack mt-3">باقات الرعاية والشراكة الاستراتيجية</h2>
+            <p class="text-sm sm:text-base text-gray-600 font-tajawal mt-2">ندعو الجهات الهندسية، المصانع، والمؤسسات الوطنية للانضمام إلى منظومة شركاء الفرع الطلابي وفق 4 مسارات تكاملية:</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="border-2 border-structuralBlack rounded-xl p-5 flex flex-col justify-between bg-concreteLight">
+              <div>
+                <span class="font-en text-xs font-extrabold text-aciBlue">PACKAGE 01</span>
+                <h3 class="text-lg font-extrabold text-structuralBlack mt-1 mb-3">الشريك العلمي والتدريبي</h3>
+                <ul class="text-xs text-gray-700 space-y-2 font-tajawal">
+                  <li>✓ تقديم دورات وورش عمل معتمدة لطلاب الهندسة.</li>
+                  <li>✓ المساهمة في تحكيم المشاريع والهاكاثونات.</li>
+                  <li>✓ إبراز شعار الشريك في كافة الشهادات والحقائب العلمية.</li>
+                </ul>
+              </div>
+              <button onclick="selectPartnerPackage('الشريك العلمي والتدريبي')" class="mt-5 w-full bg-white hover:bg-aciBlue hover:text-white text-aciBlue border-2 border-aciBlue font-extrabold text-xs py-2.5 rounded-lg transition-colors">
+                اختر هذه الباقة
+              </button>
+            </div>
+
+            <div class="border-2 border-kkuGreen rounded-xl p-5 flex flex-col justify-between bg-white shadow-architecturalGreen">
+              <div>
+                <span class="font-en text-xs font-extrabold text-kkuGreen">PACKAGE 02</span>
+                <h3 class="text-lg font-extrabold text-structuralBlack mt-1 mb-3">الشريك الصناعي والميداني</h3>
+                <ul class="text-xs text-gray-700 space-y-2 font-tajawal">
+                  <li>✓ استضافة الزيارات الميدانية للمصانع والمشاريع.</li>
+                  <li>✓ إتاحة فرص التدريب الصيفي والتعاوني للطلاب.</li>
+                  <li>✓ رعاية الأبحاث التطبيقية في تكنولوجيا الخرسانة.</li>
+                </ul>
+              </div>
+              <button onclick="selectPartnerPackage('الشريك الصناعي والميداني')" class="mt-5 w-full bg-kkuGreen hover:bg-structuralBlack text-white font-extrabold text-xs py-2.5 rounded-lg transition-colors">
+                اختر هذه الباقة
+              </button>
+            </div>
+
+            <div class="border-2 border-structuralBlack rounded-xl p-5 flex flex-col justify-between bg-concreteLight">
+              <div>
+                <span class="font-en text-xs font-extrabold text-aciOrange">PACKAGE 03</span>
+                <h3 class="text-lg font-extrabold text-structuralBlack mt-1 mb-3">شريك الاستضافة والضيافة</h3>
+                <ul class="text-xs text-gray-700 space-y-2 font-tajawal">
+                  <li>✓ استضافة اللقاءات الهندسية وورش العصف الذهني.</li>
+                  <li>✓ دعم المتطلبات اللوجستية للفعاليات الحضورية.</li>
+                  <li>✓ حضور وتكريم الشريك في الحفل الختامي للفرع.</li>
+                </ul>
+              </div>
+              <button onclick="selectPartnerPackage('شريك الاستضافة والضيافة')" class="mt-5 w-full bg-white hover:bg-aciOrange hover:text-white text-aciOrange border-2 border-aciOrange font-extrabold text-xs py-2.5 rounded-lg transition-colors">
+                اختر هذه الباقة
+              </button>
+            </div>
+
+            <div class="border-2 border-structuralBlack rounded-xl p-5 flex flex-col justify-between bg-concreteLight">
+              <div>
+                <span class="font-en text-xs font-extrabold text-aciVibrantGreen">PACKAGE 04</span>
+                <h3 class="text-lg font-extrabold text-structuralBlack mt-1 mb-3">الشريك الإعلامي والتقني</h3>
+                <ul class="text-xs text-gray-700 space-y-2 font-tajawal">
+                  <li>✓ التغطية الإعلامية والإنتاج المرئي للأنشطة.</li>
+                  <li>✓ دعم الحلول الرقمية والمنصات التفاعلية.</li>
+                  <li>✓ النشر المشترك عبر القنوات الرسمية للفرع.</li>
+                </ul>
+              </div>
+              <button onclick="selectPartnerPackage('الشريك الإعلامي والتقني')" class="mt-5 w-full bg-white hover:bg-structuralBlack hover:text-white text-structuralBlack border-2 border-structuralBlack font-extrabold text-xs py-2.5 rounded-lg transition-colors">
+                اختر هذه الباقة
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE PARTNERSHIP PROPOSAL FORM -->
+        <div id="partnership-form-section" class="bg-structuralBlack text-white rounded-2xl p-6 sm:p-10 border-2 border-structuralBlack">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="inline-block bg-aciVibrantGreen text-structuralBlack font-en text-xs font-extrabold px-3 py-1 rounded">NEW PARTNERSHIP REQUEST</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold">نموذج طلب شراكة استراتيجية</h2>
+              <p class="text-sm sm:text-base text-gray-300 font-tajawal leading-relaxed">
+                يسعد فريق لجنة العلاقات والشراكات باستقبال طلبات التعاون والرعاية من الجهات الحكومية، الشركات الهندسية، المصانع، والمؤسسات المجتمعية.
+              </p>
+              <div class="bg-white/10 rounded-xl p-4 border border-white/15 space-y-2 text-xs">
+                <div class="font-bold text-aciVibrantGreen">قنوات التواصل المباشر للجنة الشراكات:</div>
+                <div class="font-en text-white">Email: aci.kku@outlook.com</div>
+                <div class="font-en text-gray-300">LinkedIn & X: @ACI_KKU</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <form id="partnership-proposal-form" onsubmit="handlePartnershipSubmit(event)" class="bg-white text-structuralBlack rounded-xl p-6 sm:p-7 border-2 border-structuralBlack space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="partner-entity" class="block text-xs font-extrabold mb-1.5">اسم الجهة / المؤسسة / الشركة *</label>
+                    <input type="text" id="partner-entity" required placeholder="مثال: شركة الخرسانة المتقدمة" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm" />
+                  </div>
+                  <div>
+                    <label for="partner-package" class="block text-xs font-extrabold mb-1.5">نوع الشراكة المقترحة *</label>
+                    <select id="partner-package" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-bold bg-white">
+                      <option value="الشريك العلمي والتدريبي">الشريك العلمي والتدريبي</option>
+                      <option value="الشريك الصناعي والميداني">الشريك الصناعي والميداني</option>
+                      <option value="شريك الاستضافة والضيافة">شريك الاستضافة والضيافة</option>
+                      <option value="الشريك الإعلامي والتقني">الشريك الإعلامي والتقني</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="partner-email" class="block text-xs font-extrabold mb-1.5">البريد الإلكتروني الرسمي للجهة *</label>
+                    <input type="email" id="partner-email" required placeholder="info@company.com" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-en" dir="ltr" />
+                  </div>
+                  <div>
+                    <label for="partner-phone" class="block text-xs font-extrabold mb-1.5">رقم التواصل الرسمي *</label>
+                    <input type="tel" id="partner-phone" required placeholder="05XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-en" dir="ltr" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="partner-message" class="block text-xs font-extrabold mb-1.5">نبذة عن مجالات التعاون المقترحة *</label>
+                  <textarea id="partner-message" rows="3" required placeholder="اكتب تفاصيل مقترح الشراكة أو الرعاية..." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-kkuGreen hover:bg-structuralBlack text-white font-extrabold text-sm py-3.5 rounded-lg transition-colors">
+                  إرسال طلب الشراكة إلى لجنة العلاقات والشراكات
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ARCHITECTURAL FOOTER & OFFICIAL CHANNELS ==================== -->
+  <footer class="bg-structuralBlack text-white mt-auto">
+    <div class="w-full h-16 bg-[#06140E] border-t-2 border-kkuGreen">
+      <svg class="w-full h-full" preserveAspectRatio="none">
+        <rect width="100%" height="100%" fill="url(#arch-skyline-dark)" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/15">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-24 h-20 bg-white rounded-xl p-1.5 border-2 border-aciVibrantGreen flex-shrink-0">
+              <svg viewBox="0 0 280 215" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <g stroke="#000000" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+                  <polygon points="56,142 92,58 122,142" fill="#FFFFFF" />
+                  <line x1="92" y1="58" x2="86" y2="142" stroke-width="2.4" />
+                  <line x1="74" y1="100" x2="106" y2="100" stroke-width="2.4" />
+                  <polygon points="14,142 54,42 94,142" fill="#FFFFFF" />
+                  <line x1="54" y1="42" x2="54" y2="142" stroke-width="2.5" />
+                  <line x1="34" y1="92" x2="74" y2="92" stroke-width="2.5" />
+                  <line x1="34" y1="92" x2="54" y2="142" stroke-width="2.2" />
+                  <line x1="74" y1="92" x2="54" y2="142" stroke-width="2.2" />
+                </g>
+                <g>
+                  <path d="M 186,58 A 52,52 0 1,0 186,126" fill="none" stroke="#005432" stroke-width="15" />
+                  <ellipse cx="152" cy="92" rx="40" ry="33" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+                  <path d="M 122,78 C 134,63 166,63 179,77 C 165,69 136,69 122,78 Z" fill="#117ACA" />
+                  <path d="M 125,109 C 138,119 164,119 177,108 C 163,114 139,114 125,109 Z" fill="#117ACA" />
+                  <text x="148" y="101" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="27" fill="#000000" letter-spacing="-1.5">aci</text>
+                  <path d="M 176,75 A 26,26 0 0,1 183,86" fill="none" stroke="#EB1923" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M 184,89 A 26,26 0 0,1 183,99" fill="none" stroke="#F37014" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M 182,102 A 26,26 0 0,1 175,111" fill="none" stroke="#4CBC36" stroke-width="4.2" stroke-linecap="round" />
+                </g>
+                <g>
+                  <line x1="224" y1="22" x2="224" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="232" y1="22" x2="232" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="240" y1="22" x2="240" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                  <line x1="248" y1="22" x2="248" y2="54" stroke="#000000" stroke-width="3.2" stroke-linecap="round" />
+                  <rect x="220" y="30" width="32" height="4.5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.2" />
+                  <rect x="220" y="41" width="32" height="4.5" rx="1.5" fill="none" stroke="#000000" stroke-width="2.2" />
+                  <rect x="218" y="54" width="36" height="88" rx="2" fill="#808080" stroke="#000000" stroke-width="3.2" />
+                </g>
+                <line x1="12" y1="146" x2="262" y2="146" stroke="#000000" stroke-width="2.5" />
+                <text x="137" y="172" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="21" fill="#000000" letter-spacing="2.2">STUDENT CHAPTER</text>
+                <text x="137" y="202" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="26" fill="#005432" letter-spacing="4">KKU</text>
+              </svg>
+            </div>
+            <div>
+              <div class="font-extrabold text-base sm:text-lg text-white">الفرع الطلابي للمعهد الأمريكي للخرسانة</div>
+              <div class="font-en text-xs text-aciVibrantGreen font-bold mt-0.5">ACI STUDENT CHAPTER • KKU (KSA)</div>
+              <div class="text-xs text-gray-300 mt-1">جامعة الملك خالد – كلية الهندسة – قسم الهندسة المدنية</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 font-tajawal leading-relaxed">
+            أول فرع طلابي معتمد للمعهد الأمريكي للخرسانة في المملكة العربية السعودية؛ نعمل على تمكين جيل المستقبل من المهندسين المدنيين علميًا ومهنيًا وبحثيًا.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <h3 class="text-sm font-extrabold text-aciVibrantGreen uppercase tracking-wider">صفحات الموقع</h3>
+          <ul class="space-y-2 text-sm text-gray-300">
+            <li><button onclick="navigateTo('home')" class="hover:text-white transition-colors">• الرئيسية وعن المعهد</button></li>
+            <li><button onclick="navigateTo('brand')" class="hover:text-white transition-colors">• النادي والهوية البصرية</button></li>
+            <li><button onclick="navigateTo('achievements')" class="hover:text-white transition-colors">• المنجزات والإحصائيات</button></li>
+            <li><button onclick="navigateTo('newsletter')" class="hover:text-white transition-colors">• النشرة الأسبوعية</button></li>
+            <li><button onclick="navigateTo('events')" class="hover:text-white transition-colors">• إعلان الفعاليات</button></li>
+            <li><button onclick="navigateTo('partnerships')" class="hover:text-white transition-colors">• إعلان الشراكات</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-aciVibrantGreen uppercase tracking-wider">القنوات الرسمية والتواصل</h3>
+          <div class="space-y-2.5 text-sm">
+            <button onclick="copyColorHex('aci.kku@outlook.com', 'البريد الإلكتروني الرسمي')" class="w-full flex items-center justify-between bg-white/10 hover:bg-kkuGreen px-3.5 py-2.5 rounded-lg border border-white/15 transition-colors text-right">
+              <span class="text-xs font-bold text-gray-200">البريد الإلكتروني:</span>
+              <span class="font-en text-xs font-bold text-white" dir="ltr">aci.kku@outlook.com</span>
+            </button>
+
+            <a href="https://x.com/ACI_KKU" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-white/10 hover:bg-kkuGreen px-3.5 py-2.5 rounded-lg border border-white/15 transition-colors">
+              <span class="text-xs font-bold text-gray-200">منصة X:</span>
+              <span class="font-en text-xs font-bold text-white" dir="ltr">@ACI_KKU</span>
+            </a>
+
+            <a href="https://www.tiktok.com/@aci.kku" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-white/10 hover:bg-kkuGreen px-3.5 py-2.5 rounded-lg border border-white/15 transition-colors">
+              <span class="text-xs font-bold text-gray-200">منصة TikTok:</span>
+              <span class="font-en text-xs font-bold text-white" dir="ltr">@aci.kku</span>
+            </a>
+
+            <a href="https://www.linkedin.com/search/results/all/?keywords=aci.kku" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-between bg-white/10 hover:bg-kkuGreen px-3.5 py-2.5 rounded-lg border border-white/15 transition-colors">
+              <span class="text-xs font-bold text-gray-200">منصة LinkedIn:</span>
+              <span class="font-en text-xs font-bold text-white" dir="ltr">@aci.kku</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-4 text-xs text-gray-400">
+        <div>© 2026 الفرع الطلابي للمعهد الأمريكي للخرسانة بجامعة الملك خالد (<span class="font-en">ACI Student Chapter KKU</span>). جميع الحقوق محفوظة.</div>
+        <div class="font-en">ABHA • ASEER REGION • KINGDOM OF SAUDI ARABIA</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS & TOAST NOTIFICATIONS ==================== -->
+  <div id="newsletter-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'newsletter-modal')">
+    <div class="bg-white border-2 border-structuralBlack rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b-2 border-structuralBlack/10 pb-4 mb-5">
+        <div>
+          <span id="nl-modal-issue" class="bg-aciBlue text-white text-xs font-extrabold px-2.5 py-1 rounded">العدد #14</span>
+          <h3 id="nl-modal-title" class="text-xl sm:text-2xl font-extrabold text-structuralBlack mt-2">عنوان العدد</h3>
+          <div id="nl-modal-meta" class="text-xs text-concreteGrey font-bold mt-1">التاريخ • التصنيف</div>
+        </div>
+        <button onclick="closeModal('newsletter-modal')" class="p-2 rounded-lg border border-structuralBlack hover:bg-structuralBlack hover:text-white transition-colors" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="nl-modal-body" class="space-y-4 text-sm sm:text-base text-gray-700 font-tajawal leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-gray-200 flex justify-end">
+        <button onclick="closeModal('newsletter-modal')" class="bg-structuralBlack text-white text-xs font-bold px-5 py-2.5 rounded-lg hover:bg-kkuGreen transition-colors">
+          إغلاق المقال
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="event-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeModalOnBackdrop(event, 'event-modal')">
+    <div class="bg-white border-2 border-structuralBlack rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 border-b-2 border-structuralBlack/10 pb-4 mb-5">
+        <div>
+          <span class="bg-kkuGreen text-white text-xs font-extrabold px-2.5 py-1 rounded">بوابة التسجيل في الفعاليات</span>
+          <h3 id="evt-modal-title" class="text-lg sm:text-xl font-extrabold text-structuralBlack mt-2">اسم الفعالية</h3>
+          <div id="evt-modal-info" class="text-xs text-concreteGrey font-bold mt-1">التاريخ والمنصة</div>
+        </div>
+        <button onclick="closeModal('event-modal')" class="p-2 rounded-lg border border-structuralBlack hover:bg-structuralBlack hover:text-white transition-colors" aria-label="إغلاق">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="evt-reg-form" onsubmit="submitEventRegistration(event)" class="space-y-4">
+        <div>
+          <label for="reg-student-id" class="block text-xs font-extrabold mb-1.5">الرقم الجامعي أو المهني *</label>
+          <input type="text" id="reg-student-id" required placeholder="44XXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-en" dir="ltr" />
+        </div>
+        <div>
+          <label for="reg-email" class="block text-xs font-extrabold mb-1.5">البريد الإلكتروني الجامعي *</label>
+          <input type="email" id="reg-email" required placeholder="44XXXXXXX@kku.edu.sa" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-sm font-en" dir="ltr" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="reg-campus" class="block text-xs font-extrabold mb-1.5">الشطر / القسم *</label>
+            <select id="reg-campus" class="w-full px-3 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-xs font-bold bg-white">
+              <option value="شطر الطلاب - الهندسة المدنية">شطر الطلاب – الهندسة المدنية</option>
+              <option value="شطر الطالبات - الهندسة">شطر الطالبات – كلية الهندسة</option>
+              <option value="تخصص هندسي آخر / خريج">تخصص هندسي آخر / خريج</option>
+            </select>
+          </div>
+          <div>
+            <label for="reg-level" class="block text-xs font-extrabold mb-1.5">المستوى الأكاديمي *</label>
+            <select id="reg-level" class="w-full px-3 py-2.5 rounded-lg border-2 border-structuralBlack/25 focus:border-kkuGreen focus:outline-none text-xs font-bold bg-white">
+              <option value="المستويات التأسيسية (1-4)">المستويات التأسيسية (1-4)</option>
+              <option value="المستويات المتوسطة (5-8)">المستويات المتوسطة (5-8)</option>
+              <option value="مستويات التخرج / خريج">مستويات التخرج / خريج</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-kkuGreen hover:bg-structuralBlack text-white font-extrabold text-sm py-3 rounded-lg transition-colors">
+          تأكيد الحجز وإصدار تذكرة الحضور
+        </button>
+      </form>
+
+      <div id="evt-reg-success" class="hidden space-y-4">
+        <div class="bg-concreteLight border-2 border-kkuGreen rounded-xl p-5 text-center space-y-2">
+          <div class="w-12 h-12 rounded-full bg-aciVibrantGreen text-white flex items-center justify-center mx-auto font-extrabold text-xl">✓</div>
+          <h4 class="text-lg font-extrabold text-kkuGreen">تم تأكيد تسجيلك بنجاح!</h4>
+          <p class="text-xs text-gray-600 font-tajawal">احتفظ برمز التذكرة أدناه لإبرازه عند الحضور أو الدخول للمنصة:</p>
+          <div class="bg-white border-2 border-dashed border-structuralBlack rounded-lg py-2.5 px-4 my-2">
+            <div class="text-[10px] font-en text-concreteGrey font-bold">REGISTRATION TICKET CODE</div>
+            <div id="evt-ticket-code" class="font-en text-xl font-extrabold text-structuralBlack tracking-widest mt-0.5">ACI-KKU-2026-8421</div>
+          </div>
+          <div id="evt-ticket-summary" class="text-xs font-bold text-gray-700"></div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="copyTicketCode()" class="flex-1 bg-structuralBlack text-white text-xs font-bold py-2.5 rounded-lg hover:bg-kkuGreen transition-colors">
+            نسخ رمز التذكرة
+          </button>
+          <button onclick="closeModal('event-modal')" class="flex-1 bg-concreteLight text-structuralBlack border border-structuralBlack text-xs font-bold py-2.5 rounded-lg">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-structuralBlack text-white border-2 border-aciVibrantGreen rounded-xl px-4 py-3.5 shadow-2xl flex items-center gap-3 transition-all">
+    <span class="w-6 h-6 rounded-full bg-aciVibrantGreen text-structuralBlack font-extrabold text-xs flex items-center justify-center flex-shrink-0">✓</span>
+    <div id="toast-message" class="text-xs sm:text-sm font-bold leading-snug">تم التنفيذ بنجاح</div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <script>
+    const ORG_DATA = {
+      'advisor': {
+        badge: 'FACULTY ADVISOR • الإشراف الأكاديمي',
+        title: 'المشرف العام على الفرع الطلابي',
+        desc: 'عضو هيئة تدريس متخصص بقسم الهندسة المدنية في كلية الهندسة بجامعة الملك خالد؛ يتولى الإشراف الأكاديمي والتوجيه الاستراتيجي للفرع، واعتماد الخطط السنوية، وضمان مواءمتها مع أنظمة الجامعة ومعايير المعهد الأمريكي للخرسانة (ACI International).',
+        tasks: [
+          '✓ الإشراف الأكاديمي واعتماد الخطط السنوية',
+          '✓ حلقة الوصل مع عمادة كلية الهندسة وقسم الهندسة المدنية',
+          '✓ المصادقة على التقارير الختامية والمشاركات الدولية'
+        ]
+      },
+      'president': {
+        badge: 'CHAPTER PRESIDENT • القيادة التنفيذية',
+        title: 'رئيس الفرع الطلابي',
+        desc: 'يتولى القيادة التنفيذية الشاملة للفرع الطلابي بجامعة الملك خالد، والإشراف على تنفيذ الخطة الاستراتيجية، وتنسيق التكامل بين شطري الطلاب والطالبات، وتمثيل الفرع أمام عمادة كلية الهندسة والمعهد الأمريكي للخرسانة والجهات الشريكة.',
+        tasks: [
+          '✓ اعتماد الخطط التشغيلية والمبادرات الفصلية',
+          '✓ قيادة الاجتماعات الدورية لمجلس إدارة الفرع',
+          '✓ تعزيز التواصل المؤسسي مع مقر ACI الدولي'
+        ]
+      },
+      'vp-male': {
+        badge: 'VICE PRESIDENT • شطر الطلاب',
+        title: 'نائب الرئيس لشطر الطلاب',
+        desc: 'يتولى الإشراف المباشر على تنفيذ البرامج والأنشطة والزيارات الميدانية في شطر الطلاب، ومتابعة أعمال اللجان التخصصية وضمان تكاملها مع خطة الفرع الموحدة.',
+        tasks: [
+          '✓ إدارة العمليات التنفيذية لبرامج شطر الطلاب',
+          '✓ التنسيق الميداني للزيارات الهندسية والمعامل',
+          '✓ متابعة مؤشرات إنجاز اللجان في شطر الطلاب'
+        ]
+      },
+      'vp-female': {
+        badge: 'VICE PRESIDENT • شطر الطالبات',
+        title: 'نائب الرئيس لشطر الطالبات',
+        desc: 'تتولى الإشراف المباشر على تنفيذ البرامج العلمية والورش التطبيقية والمبادرات الطلابية في شطر الطالبات، وتمكين الطالبات من المشاركة الفاعلة في المشاريع الهندسية والهاكاثونات.',
+        tasks: [
+          '✓ إدارة العمليات التنفيذية لبرامج شطر الطالبات',
+          '✓ قيادة المبادرات البحثية والتدريبية في شطر الطالبات',
+          '✓ تحقيق التكامل المؤسسي مع مجلس إدارة الفرع'
+        ]
+      },
+      'comm-events': {
+        badge: 'COMMITTEE 01 • الفعاليات والأنشطة',
+        title: 'لجنة الفعاليات والأنشطة',
+        desc: 'تُعنى بتخطيط وتنظيم وإدارة جميع الدورات التطبيقية، الورش الهندسية، الزيارات الميدانية للمصانع والمشاريع، والمساحات الحوارية وفق أعلى معايير التنظيم والاحترافية.',
+        tasks: [
+          '✓ جدولة وتنفيذ الفعاليات الحضورية والرقمية',
+          '✓ إدارة التسجيل وتنظيم تجربة المستفيدين',
+          '✓ التنسيق اللوجستي للزيارات الميدانية'
+        ]
+      },
+      'comm-innovation': {
+        badge: 'COMMITTEE 02 • الابتكار والمشاريع',
+        title: 'لجنة الابتكار والمشاريع',
+        desc: 'تُعنى باحتضان الأفكار الهندسية الطلابية، وتطوير النماذج المعملية في الخرسانة المستدامة والذكية وتقنيات التدعيم الإنشائي، وتأهيل الفرق للمشاركة في الهاكاثونات والمسابقات.',
+        tasks: [
+          '✓ تطوير مشاريع الخرسانة المستدامة والذكية',
+          '✓ تأهيل الفرق للمشاركة في الهاكاثونات والمؤتمرات',
+          '✓ الإشراف على التجارب التطبيقية في معامل الخرسانة'
+        ]
+      },
+      'comm-relations': {
+        badge: 'COMMITTEE 03 • العلاقات والشراكات',
+        title: 'لجنة العلاقات والشراكات',
+        desc: 'تُعنى ببناء وتوسيع شبكة الشراكات الاستراتيجية مع المصانع، المكاتب الهندسية، الجهات الحكومية، والمؤسسات المجتمعية لتعزيز فرص التدريب والرعاية.',
+        tasks: [
+          '✓ استقطاب الشركاء الصناعيين والمؤسسيين',
+          '✓ تنسيق الزيارات الميدانية مع الجهات الخارجية',
+          '✓ إدارة ملف الرعايات وبرامج التدريب الصيفي'
+        ]
+      },
+      'comm-research': {
+        badge: 'COMMITTEE 04 • الأبحاث والتقارير',
+        title: 'لجنة الأبحاث والتقارير',
+        desc: 'تُعنى بإعداد وإصدار النشرة الأسبوعية للخرسانة، وتلخيص كودات ومعايير ACI، وتوثيق المنجزات وإعداد التقارير الدورية والختامية للفرع.',
+        tasks: [
+          '✓ إعداد وتحرير النشرة الأسبوعية للخرسانة',
+          '✓ تبسيط شروحات كود ACI 318 و ACI 440',
+          '✓ صياغة التقارير الختامية والإحصائية للفرع'
+        ]
+      },
+      'comm-media': {
+        badge: 'COMMITTEE 05 • الإعلام والمحتوى',
+        title: 'لجنة الإعلام والمحتوى',
+        desc: 'تُعنى بتطبيق دليل الهوية البصرية للفرع، وإنتاج التصاميم الهندسية والمحتوى المرئي والمقروء، وإدارة الحسابات الرسمية والتغطيات الإعلامية.',
+        tasks: [
+          '✓ حوكمة تطبيق الهوية البصرية المعتمدة',
+          '✓ إنتاج التصاميم والموشن جرافيك والتغطيات',
+          '✓ إدارة المنصات الرقمية الرسمية للفرع'
+        ]
+      },
+      'comm-quality': {
+        badge: 'COMMITTEE 06 • المتابعة والجودة',
+        title: 'لجنة المتابعة والجودة',
+        desc: 'تُعنى بقياس مؤشرات الأداء الرئيسية (KPIs)، وتحليل استبانات رضا المستفيدين، وضمان التزام جميع اللجان والأنشطة بمعايير الجودة والحوكمة.',
+        tasks: [
+          '✓ متابعة مؤشرات الأداء ونسب الإنجاز الفصلية',
+          '✓ قياس أثر البرامج وتحليل رضا المشاركين',
+          '✓ رفع التوصيات التطويرية لمجلس إدارة الفرع'
+        ]
+      }
+    };
+
+    const ACHIEVEMENTS_DATA = [
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • INDUSTRIAL',
+        title: 'زيارة مصنع شركة أسمنت المنطقة الجنوبية',
+        desc: 'جولة هندسية ميدانية للاطلاع على خطوط إنتاج الكلنكر والأسمنت البورتلاندي، ومختبرات الفحص الكيميائي والفيزيائي لضبط الجودة وفق المواصفات القياسية.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • QUALITY LAB',
+        title: 'زيارة مختبر أمانة منطقة عسير الهندسي',
+        desc: 'التعرف العملي على اختبارات التربة، الركام، الأسفلت، وتكسير المكعبات الخرسانية للتحقق من مقاومة الانضغاط وجودة مشاريع البنية التحتية.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • MEGA PROJECT',
+        title: 'زيارة مشروع ذا بوينت (The Point)',
+        desc: 'معاينة ميدانية للأعمال الإنشائية والمعمارية المتكاملة في مشروع ذا بوينت بمدينة أبها ومناقشة تحديات التنفيذ وإدارة المواقع الهندسية.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • URBAN DEV',
+        title: 'زيارة مشروع أبها ووك (Abha Walk)',
+        desc: 'دراسة تطبيقات الخرسانة المعمارية والعناصر الإنشائية الحديثة في المرافق الحضرية والتجارية المتطورة بمنطقة عسير.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • CONSTRUCTION',
+        title: 'زيارة مشروع خيال ووك بوليفارد (Khayal Walk Boulevard)',
+        desc: 'الاطلاع على مراحل التشييد والأنظمة الإنشائية المستخدمة في المشروع وآليات ضبط الجودة والسلامة المهنية في الموقع.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • SITE ENGINEERING',
+        title: 'زيارة مشروع جوي سكوير (Joy Square)',
+        desc: 'متابعة ميدانية لأعمال الهيكل الخرساني والتنسيق الهندسي بين التخصصات الإنشائية والمعمارية والكهروميكانيكية.'
+      },
+      {
+        category: 'field',
+        badge: 'زيارة ميدانية',
+        badgeColor: 'bg-kkuGreen text-white',
+        tagEn: 'FIELD VISIT • OPERATIONS',
+        title: 'زيارة مركز عمليات أجاويد التنموي',
+        desc: 'التعرف على منظومة التخطيط الحضري وإدارة المبادرات التنموية والهندسية التي تخدم التنمية المستدامة في منطقة عسير.'
+      },
+      {
+        category: 'projects',
+        badge: 'مشروع وابتكار هندسي',
+        badgeColor: 'bg-aciOrange text-white',
+        tagEn: 'CFRP & DIAGNOSTIX PRO',
+        title: 'تقنيات تدعيم العناصر الإنشائية وتطبيق (Diagnostix Pro)',
+        desc: 'مشروع هندسي متكامل يستعرض تدعيم العناصر الخرسانية بألياف الكربون (CFRP)، التقميص الخرساني، والتقميص الفولاذي، مدعومًا بتطبيق التشخيص الذكي Diagnostix Pro لتقييم العيوب واقتراح الحلول.'
+      },
+      {
+        category: 'projects',
+        badge: 'مشروع وابتكار هندسي',
+        badgeColor: 'bg-aciVibrantGreen text-structuralBlack',
+        tagEn: 'SUSTAINABLE CONCRETE',
+        title: 'ورشة الخرسانة العائمة المستدامة بمخلفات البوليسترين',
+        desc: 'تجربة معملية تطبيقية لإنتاج خرسانة خفيفة الوزن وعائمة عبر إعادة تدوير مخلفات البوليسترين الممدد لتقليل الأحمال الميتة وتعزيز الاستدامة البيئية.'
+      },
+      {
+        category: 'projects',
+        badge: 'مشروع وابتكار هندسي',
+        badgeColor: 'bg-aciBlue text-white',
+        tagEn: 'HACKATHON & SEESC',
+        title: 'المشاركة في هاكاثون مستدام ومؤتمر (SEESC)',
+        desc: 'تمثيل جامعة الملك خالد بمشاريع ابتكارية نوعية في هاكاثون مستدام ومؤتمر الحلول المستدامة في الطاقة والبيئة (SEESC) لربط الهندسة المدنية بالاستدامة.'
+      },
+      {
+        category: 'projects',
+        badge: 'مشروع وابتكار هندسي',
+        badgeColor: 'bg-structuralBlack text-white',
+        tagEn: 'SMART ENGINEERING SUITE',
+        title: 'مشاريع الهندسة الذكية والاستدامة (ACI Spark & AgriTech)',
+        desc: 'حزمة ابتكارات طلابية تشمل منصة ACI Spark للحلول الهندسية الذكية، ونظام حصاد التوقع (AgriCast)، ونظام AgroGuide AI، وتقنية UV-C PureGrow للاستدامة.'
+      },
+      {
+        category: 'courses',
+        badge: 'دورات ولقاءات',
+        badgeColor: 'bg-aciBlue text-white',
+        tagEn: 'TECHNICAL TRAINING',
+        title: 'سلسلة دورات التطوير المهني (الخرسانة، الأوتوكاد، الأوفيس)',
+        desc: 'برامج تدريبية مكثفة لتأهيل الطلاب في أساسيات تكنولوجيا الخرسانة، الرسم الهندسي الاحترافي ببرنامج AutoCAD، ومهارات التحليل والتوثيق ببرامج الأوفيس.'
+      },
+      {
+        category: 'courses',
+        badge: 'دورات ولقاءات',
+        badgeColor: 'bg-aciBlue text-white',
+        tagEn: 'COOP & SUMMER TRAINING',
+        title: 'برنامج بوابة التدريب الصيفي',
+        desc: 'برنامج إرشادي متكامل لتهيئة طلاب وطالبات الهندسة للتقديم والقبول والتميز في برامج التدريب الصيفي لدى كبرى الجهات الهندسية والصناعية.'
+      },
+      {
+        category: 'courses',
+        badge: 'دورات ولقاءات',
+        badgeColor: 'bg-aciBlue text-white',
+        tagEn: 'CAREER READINESS',
+        title: 'ورشة إعداد السيرة الذاتية وبناء الملف المهني على لينكدإن',
+        desc: 'ورشة تطبيقية لصياغة السيرة الذاتية الهندسية وفق المعايير الحديثة وتعزيز الحضور المهني الرقمي على منصة LinkedIn.'
+      },
+      {
+        category: 'community',
+        badge: 'مبادرة مجتمعية',
+        badgeColor: 'bg-aciVibrantGreen text-structuralBlack',
+        tagEn: 'STUDENT ENGAGEMENT',
+        title: 'بطولة البادل الطلابية',
+        desc: 'فعالية رياضية واجتماعية لتعزيز الروابط الأخوية وروح الفريق والتوازن الطلابي بين منسوبي قسم الهندسة المدنية.'
+      },
+      {
+        category: 'community',
+        badge: 'مبادرة مجتمعية',
+        badgeColor: 'bg-aciVibrantGreen text-structuralBlack',
+        tagEn: 'VOLUNTEERING • RAMADAN',
+        title: 'مبادرة إفطار صائم لعمالة الجامعة',
+        desc: 'مبادرة تطوعية إنسانية لتجهيز وتوزيع وجبات الإفطار الرمضانية داخل الحرم الجامعي تقديرًا لجهود العمالة.'
+      },
+      {
+        category: 'community',
+        badge: 'مبادرة مجتمعية',
+        badgeColor: 'bg-aciVibrantGreen text-structuralBlack',
+        tagEn: 'SOCIAL RESPONSIBILITY',
+        title: 'زيارة معايدة جمعية آباء لرعاية الأيتام',
+        desc: 'مبادرة مجتمعية لمشاركة أبناء جمعية آباء لرعاية الأيتام فرحة العيد وتعزيز قيم التكافل الاجتماعي لدى طلاب الجامعة.'
+      }
+    ];
+
+    const NEWSLETTER_ISSUES = [
+      {
+        id: 'issue-14',
+        number: 'العدد #14',
+        date: 'الأسبوع الماضي',
+        tag: 'ضبط الجودة الميدانية',
+        tagColor: 'bg-kkuGreen text-white',
+        readTime: '4 دقائق',
+        title: 'فحص الهبوط (Slump Test) وأهميته في ضبط قابلية التشغيل وفق ASTM C143',
+        excerpt: 'كيف يكشف اختبار الهبوط البسيط في الموقع عن تجانس الخلطة الخرسانية ونسبة الماء إلى الأسمنت قبل الصب؟',
+        fullText: [
+          'يُعد اختبار الهبوط (Slump Test) وفق المواصفة القياسية ASTM C143 الفحص الميداني الأكثر شيوعًا للتحقق من قوام وقابلية تشغيل الخرسانة الطازجة (Workability) فور وصولها إلى موقع المشروع.',
+          'تُجرى التجربة باستخدام مخروط أبرامز القياسي (ارتفاع 300 مم، قطر القاعدة 200 مم، وقطر الفوهة العلوية 100 مم) على ثلاث طبقات متساوية، مع دمك كل طبقة 25 ضربة بقضيب الدمك القياسي.',
+          'عند رفع المخروط رأسيًا، يتم قياس مقدار هبوط الخرسانة وملاحظة شكل الهبوط: الهبوط الحقيقي (True Slump) يدل على خلطة متماسكة ومطابقة، بينما يشير الهبوط القصي (Shear Slump) أو الانهياري (Collapse) إلى نقص التماسك أو زيادة محتوى الماء مما يستدعي رفض الشحنة أو معالجتها وفق تعليمات المهندس المشرف.'
+        ],
+        codeNote: 'وفق معايير ACI 301، يجب إجراء فحص الهبوط لكل دفعة خرسانية تُؤخذ منها عينات اختبار مقاومة الانضغاط.'
+      },
+      {
+        id: 'issue-13',
+        number: 'العدد #13',
+        date: 'قبل أسبوعين',
+        tag: 'معالجة الخرسانة',
+        tagColor: 'bg-aciBlue text-white',
+        readTime: '5 دقائق',
+        title: 'أسس المعالجة المبكرة للخرسانة (Curing) في الأجواء الجافة والمرتفعات',
+        excerpt: 'تأثير التبخر السريع للماء على التشققات اللدنة وسبل تحقيق المقاومة التصميمية المستهدفة وفق ACI 308.',
+        fullText: [
+          'المعالجة الهندسية للخرسانة (Concrete Curing) هي الحفاظ على محتوى رطوبي ودرجة حرارة مناسبين داخل الخرسانة فور صبها وتشطيبها لضمان استمرار تفاعل الإماهة (Hydration) بين الأسمنت والماء.',
+          'في المناطق المرتفعة أو ذات الرياح النشطة، يؤدي التبخر السريع للماء السطحي إلى ظهور تشققات الانكماش اللدن (Plastic Shrinkage Cracking) وتراجع مقاومة السطح للتآكل.',
+          'يوصي دليل ACI 308R ببدء المعالجة فور اختفاء اللمعان المائي من سطح الخرسانة، باستخدام الخيش المبلل باستمرار، أو الأغشية البلاستيكية الكاتمة، أو مركبات المعالجة الكيميائية المعتمدة لمدة لا تقل عن 7 أيام للأسمنت البورتلاندي العادي.'
+        ],
+        codeNote: 'بحسب ACI 318، الخرسانة التي تُعالج لمدة 7 أيام تحقق مقاومة انضغاط أعلى بنسبة تصل إلى 40% مقارنة بالخرسانة المتروكة في الهواء الجاف.'
+      },
+      {
+        id: 'issue-12',
+        number: 'العدد #12',
+        date: 'قبل 3 أسابيع',
+        tag: 'تصميم الخلطات',
+        tagColor: 'bg-aciOrange text-white',
+        readTime: '6 دقائق',
+        title: 'منهجية تصميم الخلطات الخرسانية العادية والثقيلة وفق دليل ACI 211.1',
+        excerpt: 'خطوات متسلسلة لاختيار نسب الماء والأسمنت والركام الخشن والناعم لتحقيق التوازن بين المقاومة والاقتصادية.',
+        fullText: [
+          'يُوفر تقرير ACI 211.1 منهجية علمية دقيقة لتحديد نسب مكونات الخلطة الخرسانية (Mix Proportioning) بالاعتماد على خصائص المواد المحلية المتوفرة في الموقع.',
+          'تبدأ الخطوات باختيار قيمة الهبوط المناسبة لنوع العنصر الإنشائي، يليها تحديد المقاس الاعتباري الأكبر للركام الخشن (Nominal Maximum Size of Aggregate)، ثم تقدير كمية ماء الخلط ومحتوى الهواء المحبوس.',
+          'بعد ذلك تُحدد نسبة الماء إلى الأسمنت (w/cm) بناءً على المقاومة التصميمية المطلوبة (f\'cr) ومتطلبات الديمومة، ويُستكمل الحساب بإيجاد أوزان الركام الخشن والناعم بالطريقة الحجمية المطلقة.'
+        ],
+        codeNote: 'يجب دائمًا تعديل أوزان الماء والركام في محطة الخلط لتعويض نسبة الرطوبة السطحية أو الامتصاص في الركام الميداني.'
+      },
+      {
+        id: 'issue-11',
+        number: 'العدد #11',
+        date: 'قبل 4 أسابيع',
+        tag: 'الخرسانة الذكية',
+        tagColor: 'bg-aciVibrantGreen text-structuralBlack',
+        readTime: '4 دقائق',
+        title: 'الخرسانة ذاتية الالتئام (Self-Healing Concrete) ومستقبل البنية التحتية الذكية',
+        excerpt: 'كيف تُسهم البكتيريا النافعة والكبسولات الدقيقة في إغلاق الشقوق الشعرية ذاتيًا وحماية حديد التسليح؟',
+        fullText: [
+          'تُعد الشقوق الدقيقة (Micro-cracks) في المنشآت الخرسانية البوابة الرئيسية لتسرب المياه والكلوريدات وثاني أكسيد الكربون إلى حديد التسليح.',
+          'تعتمد تقنية الخرسانة ذاتية الالتئام (Bio-Concrete) على دمج كبسولات دقيقة تحتوي على بكتيريا غير ضارة من جنس العصيات (Bacillus) مع مصدر غذائي من لاكتات الكالسيوم داخل الخلطة الخرسانية.',
+          'عند تشكل أي شق وتسرّب الرطوبة إليه، تنشط البكتيريا وتُنتج كربونات الكالسيوم (الحجر الجيري) التي تملأ الشق وتغلقه بالكامل خلال أسابيع قليلة دون تدخل بشري.'
+        ],
+        codeNote: 'تُسهم هذه التقنية في خفض تكاليف الصيانة الدورية للجسور والأنفاق والخزانات الخرسانية بنسبة كبيرة على المدى الطويل.'
+      }
+    ];
+
+    const EVENTS_DATA = [
+      {
+        id: 'evt-1',
+        category: 'courses',
+        categoryLabel: 'دورة تطبيقية',
+        badgeColor: 'bg-aciOrange text-white',
+        title: 'دورة تطبيقية: تصميم الخلطات الخرسانية وفحوصات الجودة الميدانية وفق معايير ACI',
+        date: 'الأحد • 24 نوفمبر 2026',
+        time: '04:00 م – 07:00 م',
+        location: 'كلية الهندسة بأبها – معامل الخرسانة',
+        platformBadge: 'حضوري • كلية الهندسة بأبها',
+        seatsTotal: 60,
+        seatsTaken: 48,
+        desc: 'تطبيق عملي شامل لتصميم الخلطات الخرسانية وفق ACI 211.1 وإجراء فحوصات الهبوط والوزن النوعي وتحضير عينات الاختبار.'
+      },
+      {
+        id: 'evt-2',
+        category: 'field',
+        categoryLabel: 'زيارة ميدانية هندسية',
+        badgeColor: 'bg-kkuGreen text-white',
+        title: 'زيارة ميدانية هندسية: جولة في مشاريع البنية التحتية والتطوير العمراني بمنطقة عسير',
+        date: 'الثلاثاء • 26 نوفمبر 2026',
+        time: '09:00 ص – 12:30 م',
+        location: 'ميداني – مشاريع التطوير العمراني بأبها',
+        platformBadge: 'زيارة ميدانية • أبها',
+        seatsTotal: 40,
+        seatsTaken: 35,
+        desc: 'جولة ميدانية برفقة مهندسي التنفيذ للاطلاع على أعمال الأساسات، الهياكل الخرسانية، وأنظمة ضبط الجودة في المشاريع الكبرى.'
+      },
+      {
+        id: 'evt-3',
+        category: 'training',
+        categoryLabel: 'تأهيل مهني',
+        badgeColor: 'bg-aciBlue text-white',
+        title: 'برنامج بوابة التدريب الصيفي: خارطة الطريق للقبول والتميز في الجهات الهندسية الكبرى',
+        date: 'الخميس • 28 نوفمبر 2026',
+        time: '08:00 م – 09:30 م',
+        location: 'عن بُعد عبر منصة Zoom',
+        platformBadge: 'Zoom • عن بُعد',
+        seatsTotal: 200,
+        seatsTaken: 164,
+        desc: 'لقاء إرشادي متكامل يستعرض متطلبات القبول في برامج التدريب الصيفي والتعاوني، وبناء السيرة الذاتية الهندسية، واجتياز المقابلات.'
+      },
+      {
+        id: 'evt-4',
+        category: 'spaces',
+        categoryLabel: 'مساحة حوارية',
+        badgeColor: 'bg-structuralBlack text-white',
+        title: 'مساحة حوارية عبر منصة X: مستقبل الخرسانة الذكية والطباعة ثلاثية الأبعاد في التشييد',
+        date: 'الأحد • 1 ديسمبر 2026',
+        time: '09:00 م – 10:15 م',
+        location: 'مساحات منصة X (@ACI_KKU)',
+        platformBadge: 'منصة X • @ACI_KKU',
+        seatsTotal: 500,
+        seatsTaken: 390,
+        desc: 'نقاش علمي مفتوح حول تقنيات الطباعة الخرسانية ثلاثية الأبعاد (3D Concrete Printing) ودورها في تسريع البناء وتقليل الهدر.'
+      },
+      {
+        id: 'evt-5',
+        category: 'courses',
+        categoryLabel: 'ورشة عمل',
+        badgeColor: 'bg-aciVibrantGreen text-structuralBlack',
+        title: 'ورشة عمل: نمذجة المنشآت الخرسانية باستخدام البرامج الهندسية الحديثة',
+        date: 'الأربعاء • 4 ديسمبر 2026',
+        time: '07:30 م – 09:30 م',
+        location: 'عن بُعد عبر Google Meet',
+        platformBadge: 'Google Meet • عن بُعد',
+        seatsTotal: 120,
+        seatsTaken: 96,
+        desc: 'ورشة تطبيقية خطوة بخطوة لنمذجة وتحليل العناصر الخرسانية المسلحة والتحقق من اشتراطات الكود الإنشائي باستخدام البرمجيات الهندسية.'
+      }
+    ];
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+      });
+
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.getAttribute('data-nav') === pageId) {
+          btn.classList.add('bg-kkuGreen', 'text-white');
+          btn.classList.remove('text-structuralBlack', 'hover:bg-concreteLight');
+        } else {
+          btn.classList.remove('bg-kkuGreen', 'text-white');
+          btn.classList.add('text-structuralBlack', 'hover:bg-concreteLight');
+        }
+      });
+
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (!mobileMenu.classList.contains('hidden')) {
+        toggleMobileMenu();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function selectOrgNode(nodeKey) {
+      const data = ORG_DATA[nodeKey];
+      if (!data) return;
+
+      document.getElementById('org-detail-badge').textContent = data.badge;
+      document.getElementById('org-detail-title').textContent = data.title;
+      document.getElementById('org-detail-desc').textContent = data.desc;
+
+      const tasksContainer = document.getElementById('org-detail-tasks');
+      tasksContainer.innerHTML = data.tasks
+        .map(task => `<div class="bg-white p-3 rounded-lg border border-structuralBlack/15">${task}</div>`)
+        .join('');
+
+      document.querySelectorAll('.org-node-btn').forEach(btn => {
+        btn.classList.remove('ring-4', 'ring-aciVibrantGreen');
+      });
+      const activeBtn = document.getElementById('org-node-' + nodeKey);
+      if (activeBtn) {
+        activeBtn.classList.add('ring-4', 'ring-aciVibrantGreen');
+      }
+    }
+
+    function highlightLogoPart(part) {
+      const parts = ['A', 'C', 'I'];
+      parts.forEach(p => {
+        const svgGroup = document.getElementById('logo-part-' + p);
+        const cardEl = document.getElementById('card-logo-' + p);
+        if (p === part) {
+          svgGroup.classList.remove('logo-part-dimmed');
+          svgGroup.classList.add('logo-part-highlighted');
+          cardEl.classList.add('ring-4', 'ring-kkuGreen/40', 'bg-concreteLight');
+        } else {
+          svgGroup.classList.add('logo-part-dimmed');
+          svgGroup.classList.remove('logo-part-highlighted');
+          cardEl.classList.remove('ring-4', 'ring-kkuGreen/40', 'bg-concreteLight');
+        }
+      });
+    }
+
+    function resetLogoHighlight() {
+      ['A', 'C', 'I'].forEach(p => {
+        const svgGroup = document.getElementById('logo-part-' + p);
+        const cardEl = document.getElementById('card-logo-' + p);
+        svgGroup.classList.remove('logo-part-dimmed', 'logo-part-highlighted');
+        cardEl.classList.remove('ring-4', 'ring-kkuGreen/40', 'bg-concreteLight');
+      });
+    }
+
+    function copyColorHex(textToCopy, label) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.focus();
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`تم نسخ ${label}: ${textToCopy}`);
+      } catch (err) {
+        showToast(`تم تحديد: ${textToCopy}`);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function filterAchievements(filterCat) {
+      document.querySelectorAll('.ach-tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-ach-tab') === filterCat) {
+          btn.classList.add('bg-kkuGreen', 'text-white');
+          btn.classList.remove('bg-white', 'text-structuralBlack', 'hover:bg-concreteLight');
+        } else {
+          btn.classList.remove('bg-kkuGreen', 'text-white');
+          btn.classList.add('bg-white', 'text-structuralBlack', 'hover:bg-concreteLight');
+        }
+      });
+
+      const filtered = filterCat === 'all'
+        ? ACHIEVEMENTS_DATA
+        : ACHIEVEMENTS_DATA.filter(item => item.category === filterCat);
+
+      const grid = document.getElementById('achievements-grid');
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural arch-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="${item.badgeColor} text-xs font-extrabold px-2.5 py-1 rounded-md">${item.badge}</span>
+              <span class="font-en text-[10px] font-bold text-concreteGrey">${item.tagEn}</span>
+            </div>
+            <h3 class="text-lg font-extrabold text-structuralBlack leading-snug mb-2.5">${item.title}</h3>
+            <p class="text-sm text-gray-600 font-tajawal leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-gray-200 flex items-center justify-between text-[11px] font-bold text-kkuGreen">
+            <span>ACI Student Chapter KKU</span>
+            <span>✓ موثق بالتقرير الختامي</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderNewsletterArchive() {
+      const grid = document.getElementById('newsletter-archive-grid');
+      grid.innerHTML = NEWSLETTER_ISSUES.map(issue => `
+        <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural arch-card flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="bg-structuralBlack text-white text-xs font-extrabold px-2.5 py-1 rounded">${issue.number}</span>
+                <span class="${issue.tagColor} text-xs font-bold px-2.5 py-1 rounded">${issue.tag}</span>
+              </div>
+              <span class="text-xs text-concreteGrey font-bold">${issue.readTime}</span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-structuralBlack leading-snug mb-2">${issue.title}</h3>
+            <p class="text-sm text-gray-600 font-tajawal leading-relaxed">${issue.excerpt}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-concreteGrey">${issue.date}</span>
+            <button onclick="openNewsletterModal('${issue.id}')" class="bg-concreteLight hover:bg-kkuGreen hover:text-white text-structuralBlack border border-structuralBlack text-xs font-extrabold px-4 py-2 rounded-lg transition-colors">
+              اقرأ العدد كاملاً ←
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNewsletterModal(issueId) {
+      const issue = NEWSLETTER_ISSUES.find(i => i.id === issueId);
+      if (!issue) return;
+
+      document.getElementById('nl-modal-issue').textContent = `${issue.number} • ${issue.tag}`;
+      document.getElementById('nl-modal-title').textContent = issue.title;
+      document.getElementById('nl-modal-meta').textContent = `${issue.date} • مدة القراءة: ${issue.readTime} • إعداد: لجنة الأبحاث والتقارير`;
+
+      const bodyHtml = issue.fullText.map(p => `<p>${p}</p>`).join('') +
+        `<div class="bg-kkuGreen/10 border-r-4 border-kkuGreen p-4 rounded-lg text-xs sm:text-sm font-bold text-structuralBlack mt-4">
+          <span class="text-kkuGreen block mb-1">إضاءة من معايير ACI:</span>
+          ${issue.codeNote}
+        </div>`;
+
+      document.getElementById('nl-modal-body').innerHTML = bodyHtml;
+      document.getElementById('newsletter-modal').classList.remove('hidden');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('sub-email').value;
+      const track = document.getElementById('sub-track').value;
+      showToast(`تم تسجيل اشتراك (${email}) في مسار: ${track}`);
+      e.target.reset();
+    }
+
+    let currentSelectedEvent = null;
+
+    function filterEvents(filterCat) {
+      document.querySelectorAll('.evt-tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-evt-tab') === filterCat) {
+          btn.classList.add('bg-kkuGreen', 'text-white');
+          btn.classList.remove('bg-white', 'text-structuralBlack', 'hover:bg-concreteLight');
+        } else {
+          btn.classList.remove('bg-kkuGreen', 'text-white');
+          btn.classList.add('bg-white', 'text-structuralBlack', 'hover:bg-concreteLight');
+        }
+      });
+
+      const filtered = filterCat === 'all'
+        ? EVENTS_DATA
+        : EVENTS_DATA.filter(ev => ev.category === filterCat);
+
+      const grid = document.getElementById('events-grid');
+      grid.innerHTML = filtered.map(ev => {
+        const seatsLeft = ev.seatsTotal - ev.seatsTaken;
+        const fillPercent = Math.round((ev.seatsTaken / ev.seatsTotal) * 100);
+        return `
+          <div class="bg-white border-2 border-structuralBlack rounded-2xl p-6 shadow-architectural arch-card flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span class="${ev.badgeColor} text-xs font-extrabold px-3 py-1 rounded-md">${ev.categoryLabel}</span>
+                <span class="bg-concreteLight border border-structuralBlack/20 text-structuralBlack text-xs font-bold px-2.5 py-1 rounded-md">${ev.platformBadge}</span>
+              </div>
+
+              <h3 class="text-lg sm:text-xl font-extrabold text-structuralBlack leading-snug mb-3">${ev.title}</h3>
+              <p class="text-sm text-gray-600 font-tajawal leading-relaxed mb-4">${ev.desc}</p>
+
+              <div class="bg-concreteLight rounded-xl p-3.5 border border-structuralBlack/15 space-y-2 text-xs font-bold text-structuralBlack mb-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-concreteGrey">التاريخ والوقت:</span>
+                  <span>${ev.date} | ${ev.time}</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-concreteGrey">المقر / المنصة:</span>
+                  <span>${ev.location}</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-4">
+                <div class="flex justify-between text-xs font-extrabold mb-1">
+                  <span class="text-kkuGreen">المقاعد المتاحة: ${seatsLeft} مقعد متبقٍ</span>
+                  <span class="font-en text-concreteGrey">${ev.seatsTaken}/${ev.seatsTotal}</span>
+                </div>
+                <div class="w-full h-2.5 bg-concreteMid rounded-full overflow-hidden border border-structuralBlack/20">
+                  <div style="width: ${fillPercent}%" class="h-full bg-kkuGreen rounded-full"></div>
+                </div>
+              </div>
+
+              <button onclick="openEventRegistration('${ev.id}')" class="w-full bg-structuralBlack hover:bg-kkuGreen text-white font-extrabold text-sm py-3 rounded-xl transition-colors">
+                التسجيل وحجز مقعد الآن
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openEventRegistration(eventId) {
+      const ev = EVENTS_DATA.find(item => item.id === eventId);
+      if (!ev) return;
+
+      currentSelectedEvent = ev;
+      document.getElementById('evt-modal-title').textContent = ev.title;
+      document.getElementById('evt-modal-info').textContent = `${ev.date} • ${ev.time} • ${ev.location}`;
+
+      document.getElementById('evt-reg-form').reset();
+      document.getElementById('evt-reg-form').classList.remove('hidden');
+      document.getElementById('evt-reg-success').classList.add('hidden');
+      document.getElementById('event-modal').classList.remove('hidden');
+    }
+
+    function submitEventRegistration(e) {
+      e.preventDefault();
+      if (!currentSelectedEvent) return;
+
+      const studentId = document.getElementById('reg-student-id').value;
+      const campus = document.getElementById('reg-campus').value;
+      const randomNum = Math.floor(1000 + Math.random() * 9000);
+      const ticketCode = `ACI-KKU-2026-${randomNum}`;
+
+      document.getElementById('evt-ticket-code').textContent = ticketCode;
+      document.getElementById('evt-ticket-summary').textContent = `${currentSelectedEvent.title} (${campus} - رقم: ${studentId})`;
+
+      document.getElementById('evt-reg-form').classList.add('hidden');
+      document.getElementById('evt-reg-success').classList.remove('hidden');
+      showToast('تم إصدار تذكرة الحضور بنجاح!');
+    }
+
+    function copyTicketCode() {
+      const code = document.getElementById('evt-ticket-code').textContent;
+      copyColorHex(code, 'رمز التذكرة');
+    }
+
+    function selectPartnerPackage(pkgName) {
+      const selectEl = document.getElementById('partner-package');
+      selectEl.value = pkgName;
+      const formSection = document.getElementById('partnership-form-section');
+      formSection.scrollIntoView({ behavior: 'smooth' });
+      showToast(`تم اختيار باقة: ${pkgName}`);
+    }
+
+    function handlePartnershipSubmit(e) {
+      e.preventDefault();
+      const entity = document.getElementById('partner-entity').value;
+      const pkg = document.getElementById('partner-package').value;
+      const refNum = Math.floor(100 + Math.random() * 900);
+      showToast(`تم استلام طلب شراكة (${entity}) ضمن باقة (${pkg}) برقم مرجعي #PRT-${refNum}`);
+      e.target.reset();
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function closeModalOnBackdrop(event, modalId) {
+      if (event.target.id === modalId) {
+        closeModal(modalId);
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-notification');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      toast.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3800);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+      selectOrgNode('president');
+      filterAchievements('all');
+      renderNewsletterArchive();
+      filterEvents('all');
+    });
+  </script>
+</body>
+</html>
